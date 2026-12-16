@@ -104,6 +104,13 @@ Some workspace crates, including those that make up oi-kit, are published to cra
 - MCP: Extensions in crates/goose-mcp/
 - UI Desktop: Use ACP SDK types or local `src/types/*` types. Do not import generated OpenAPI types/client code from `ui/desktop/src/api`
 
+## Traceability
+
+- Log every change you make in `MEMORY.md` at the repo root: date, what changed, files touched, and why.
+- Also record anything relevant for future agents: non-obvious decisions, gotchas, verified commands, dead ends, and open follow-ups.
+- Keep `MEMORY.md` short: one to three lines per entry. When it grows long, compact it by merging related entries and dropping obsolete ones.
+- Do not record secrets or personal data. Facts already clear from git history belong in commit messages, not here.
+
 ## Code Quality
 
 - Comments: Write self-documenting code - prefer clear names over comments
