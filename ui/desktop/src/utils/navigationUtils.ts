@@ -71,7 +71,7 @@ export const createNavigationHandler = (navigate: NavigateFunction) => {
         navigate('/permission', { state: options });
         break;
       case 'ConfigureProviders':
-        navigate('/configure-providers', { state: options });
+        navigate('/settings', { state: { ...options, section: 'models' } });
         break;
       case 'extensions':
         navigate('/extensions', { state: options });

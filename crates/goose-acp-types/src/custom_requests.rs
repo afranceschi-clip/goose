@@ -989,6 +989,34 @@ pub struct ProviderConfigReadResponse {
     pub fields: Vec<ProviderConfigFieldValueDto>,
 }
 
+/// Read the AI Gateway seat's spending quota. `available` is false when the gateway
+/// could not report it (the client must show nothing, not zero). With `url` and `api_key`
+/// it checks those credentials without saving them.
+#[derive(Debug, Default, Clone, Serialize, Deserialize, JsonSchema, JsonRpcRequest)]
+#[request(
+    method = "_goose/unstable/gateway/quota",
+    response = GatewayQuotaResponse
+)]
+#[serde(rename_all = "camelCase")]
+pub struct GatewayQuotaRequest {
+    /// With `api_key`: check these credentials instead of the saved ones.
+    pub url: Option<String>,
+    pub api_key: Option<String>,
+}
+
+#[derive(Debug, Default, Clone, Serialize, Deserialize, JsonSchema, JsonRpcResponse)]
+#[serde(rename_all = "camelCase")]
+pub struct GatewayQuotaResponse {
+    pub available: bool,
+    pub limited: bool,
+    pub limit: Option<f64>,
+    pub spent: Option<f64>,
+    pub remaining: Option<f64>,
+    pub exceeded: bool,
+    pub action: Option<String>,
+    pub resets_at: Option<String>,
+}
+
 /// Return provider configured statuses. Empty provider_ids means all providers.
 #[derive(Debug, Default, Clone, Serialize, Deserialize, JsonSchema, JsonRpcRequest)]
 #[request(

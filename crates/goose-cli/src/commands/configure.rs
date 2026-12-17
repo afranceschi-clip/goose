@@ -21,13 +21,13 @@ use goose::config::{
 };
 #[cfg(feature = "telemetry")]
 use goose::posthog::{get_telemetry_choice, TELEMETRY_ENABLED_KEY};
+use goose::providers::ai_gateway::{AI_GATEWAY_PROVIDER_NAME, AI_GATEWAY_URL_KEY};
 use goose::providers::base::{ConfigKey, ProviderType};
 use goose::providers::catalog::{
-    catalog_directory, catalog_provider_definition, remove_catalog_provider,
-    CATALOG_PROVIDER_PREFIX,
+    catalog_provider_definition, remove_catalog_provider, CATALOG_PROVIDER_PREFIX,
 };
 use goose::providers::provider_test::test_provider_configuration;
-use goose::providers::{create, get_from_registry, providers, retry_operation, RetryConfig};
+use goose::providers::{create, get_from_registry, retry_operation, RetryConfig};
 use goose::session::SessionType;
 use oi_kit_providers::thinking::ThinkingEffort;
 use serde_json::Value;
@@ -37,93 +37,7 @@ use std::io::{IsTerminal, Write};
 // useful for light themes where there is no discernible colour contrast between
 // cursor-selected and cursor-unselected items.
 const MULTISELECT_VISIBILITY_HINT: &str = "<";
-const MAX_SEARCH_RESULT_ROWS: usize = 10;
 const SHOW_CURSOR: &[u8] = b"\x1b[?25h";
-
-type ProviderItem = (String, String, String);
-
-#[derive(Clone, PartialEq, Eq)]
-enum ProviderChoice {
-    Provider(String),
-    Search,
-    SearchAgain,
-}
-
-fn provider_choice_items(items: &[ProviderItem]) -> Vec<(ProviderChoice, String, String)> {
-    items
-        .iter()
-        .map(|(name, label, hint)| {
-            (
-                ProviderChoice::Provider(name.clone()),
-                label.clone(),
-                hint.clone(),
-            )
-        })
-        .collect()
-}
-
-fn fuzzy_filter_provider_items(items: &[ProviderItem], query: &str) -> Vec<ProviderItem> {
-    let query = query.trim().to_lowercase();
-    if query.is_empty() {
-        return items.to_vec();
-    }
-
-    let query_words: Vec<_> = query.split_whitespace().collect();
-    let mut scored_items: Vec<_> = items
-        .iter()
-        .filter_map(|item| {
-            let label = item.1.to_lowercase();
-            let similarity = strsim::jaro_winkler(&label, &query);
-            let word_match_bonus =
-                query_words.iter().all(|word| label.contains(*word)) as u8 as f64;
-            let score = similarity + word_match_bonus;
-            (score > 0.6).then_some((score, item))
-        })
-        .collect();
-
-    scored_items.sort_by(|a, b| b.0.total_cmp(&a.0));
-    scored_items
-        .into_iter()
-        .map(|(_, item)| item.clone())
-        .collect()
-}
-
-fn search_provider_dialog(provider_items: &[ProviderItem]) -> anyhow::Result<String> {
-    let mut query = String::new();
-
-    loop {
-        let input: String = cliclack::input("Search model providers")
-            .placeholder("e.g., OpenAI, Anthropic, local")
-            .default_input(&query)
-            .interact()?;
-        query = input.trim().to_string();
-
-        let filtered_items = fuzzy_filter_provider_items(provider_items, &query);
-        if filtered_items.is_empty() {
-            cliclack::log::warning("No matching providers. Try a different search term.")?;
-            continue;
-        }
-
-        let mut items = provider_choice_items(&filtered_items);
-        items.push((
-            ProviderChoice::SearchAgain,
-            "Search again...".to_string(),
-            "Enter a different search term".to_string(),
-        ));
-
-        match cliclack::select("Which model provider should we use?")
-            .items(&items)
-            .max_rows(MAX_SEARCH_RESULT_ROWS)
-            .interact()?
-        {
-            ProviderChoice::SearchAgain => continue,
-            ProviderChoice::Provider(name) => return Ok(name),
-            ProviderChoice::Search => {
-                unreachable!("Search entry is not added to the results list")
-            }
-        }
-    }
-}
 
 struct CursorRestoreGuard;
 
@@ -137,10 +51,7 @@ impl Drop for CursorRestoreGuard {
 
 pub async fn handle_configure() -> anyhow::Result<()> {
     if !std::io::stdin().is_terminal() {
-        anyhow::bail!(
-            "goose configure requires an interactive terminal.\n\
-             If you installed via 'curl ... | bash', run 'goose configure' separately after installation."
-        );
+        anyhow::bail!("clipnote configure requires an interactive terminal.");
     }
 
     let _cursor_restore = CursorRestoreGuard;
@@ -158,15 +69,15 @@ pub fn configure_telemetry_consent_dialog() -> anyhow::Result<bool> {
     let config = Config::global();
 
     println!();
-    println!("{}", style("Help improve goose").bold());
+    println!("{}", style("Help improve ClipNote").bold());
     println!();
     println!(
         "{}",
-        style("Would you like to help improve goose by sharing anonymous usage data?").dim()
+        style("Would you like to help improve ClipNote by sharing anonymous usage data?").dim()
     );
     println!(
         "{}",
-        style("This helps us understand how goose is used and identify areas for improvement.")
+        style("This helps us understand how ClipNote is used and identify areas for improvement.")
             .dim()
     );
     println!();
@@ -175,7 +86,7 @@ pub fn configure_telemetry_consent_dialog() -> anyhow::Result<bool> {
         "{}",
         style("  • Operating system, version, and architecture").dim()
     );
-    println!("{}", style("  • goose version and install method").dim());
+    println!("{}", style("  • ClipNote version and install method").dim());
     println!("{}", style("  • Provider and model used").dim());
     println!(
         "{}",
@@ -196,18 +107,18 @@ pub fn configure_telemetry_consent_dialog() -> anyhow::Result<bool> {
     );
     println!(
         "{}",
-        style("or any personal data. You can change this anytime with 'goose configure'.").dim()
+        style("or any personal data. You can change this anytime with 'clipnote configure'.").dim()
     );
     println!();
 
-    let enabled = cliclack::confirm("Share anonymous usage data to help improve goose?")
+    let enabled = cliclack::confirm("Share anonymous usage data to help improve ClipNote?")
         .initial_value(true)
         .interact()?;
 
     config.set_param(TELEMETRY_ENABLED_KEY, enabled)?;
 
     if enabled {
-        let _ = cliclack::log::success("Thank you for helping improve goose!");
+        let _ = cliclack::log::success("Thank you for helping improve ClipNote!");
     } else {
         let _ = cliclack::log::info("Telemetry disabled. You can enable it anytime in settings.");
     }
@@ -217,61 +128,18 @@ pub fn configure_telemetry_consent_dialog() -> anyhow::Result<bool> {
 
 async fn handle_first_time_setup(config: &Config) -> anyhow::Result<()> {
     println!();
-    println!("{}", style("Welcome to goose! Let's get you set up.").dim());
+    println!(
+        "{}",
+        style("Welcome to ClipNote! Let's get you set up.").dim()
+    );
     println!(
         "{}",
         style("  you can rerun this command later to update your configuration").dim()
     );
     println!();
 
-    #[cfg(feature = "telemetry")]
-    configure_telemetry_consent_dialog()?;
-
-    println!();
-    cliclack::intro(style(" goose-configure ").on_cyan().black())?;
-
-    let setup_method = cliclack::select("How would you like to set up your provider?")
-        .item(
-            "openrouter",
-            "OpenRouter Login (Recommended)",
-            "Sign in with OpenRouter to automatically configure models",
-        )
-        .item(
-            "tetrate",
-            "Tetrate Agent Router Service Login",
-            "Sign in with Tetrate Agent Router Service to automatically configure models",
-        )
-        .item(
-            "manual",
-            "Manual Configuration",
-            "Choose a provider and enter credentials manually",
-        )
-        .interact()?;
-
-    match setup_method {
-        "openrouter" => {
-            if let Err(e) = handle_openrouter_auth().await {
-                let _ = config.clear();
-                println!(
-                    "\n  {} OpenRouter authentication failed: {} \n  Please try again or use manual configuration",
-                    style("Error").red().italic(),
-                    e,
-                );
-            }
-        }
-        "tetrate" => {
-            if let Err(e) = handle_tetrate_auth().await {
-                let _ = config.clear();
-                println!(
-                    "\n  {} Tetrate Agent Router Service authentication failed: {} \n  Please try again or use manual configuration",
-                    style("Error").red().italic(),
-                    e,
-                );
-            }
-        }
-        "manual" => handle_manual_provider_setup(config).await,
-        _ => unreachable!(),
-    }
+    cliclack::intro(style(" clipnote-configure ").on_cyan().black())?;
+    handle_manual_provider_setup(config).await;
 
     if config.exists() {
         configure_first_time_goose_mode(config, select_goose_mode)?;
@@ -290,8 +158,8 @@ fn configure_first_time_goose_mode(
     println!();
     cliclack::intro(style(" goose-mode ").on_cyan().black())?;
     let _ = cliclack::log::info(
-        "goose mode controls whether goose uses tools freely or asks for your approval first.\n\
-         Auto is the default. You can change it later in 'goose configure' > goose settings.",
+        "ClipNote mode controls whether ClipNote uses tools freely or asks for your approval first.\n\
+         Auto is the default. You can change it later in 'clipnote configure' > ClipNote settings.",
     );
     let mode = select()?;
     config.set_goose_mode(mode)?;
@@ -305,7 +173,7 @@ async fn handle_manual_provider_setup(config: &Config) {
             println!(
                 "\n  {}: Run '{}' again to adjust your config or add extensions",
                 style("Tip").green().italic(),
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
             set_extension(ExtensionEntry {
                 enabled: true,
@@ -315,9 +183,9 @@ async fn handle_manual_provider_setup(config: &Config) {
         Ok(false) => {
             let _ = config.clear();
             println!(
-                "\n  {}: We did not save your config, inspect your credentials\n   and run '{}' again to ensure goose can connect",
+                "\n  {}: We did not save your config, inspect your credentials\n   and run '{}' again to ensure ClipNote can connect",
                 style("Warning").yellow().italic(),
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
         Err(e) => {
@@ -334,7 +202,7 @@ fn print_manual_config_error(e: &anyhow::Error) {
                 "\n  {} Required configuration key '{}' not found \n  Please provide this value and run '{}' again",
                 style("Error").red().italic(),
                 key,
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
         Some(ConfigError::KeyringError(msg)) => {
@@ -345,7 +213,7 @@ fn print_manual_config_error(e: &anyhow::Error) {
                 "\n  {} Invalid configuration value: {} \n  Please check your input and run '{}' again",
                 style("Error").red().italic(),
                 msg,
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
         Some(ConfigError::FileError(err)) => {
@@ -353,7 +221,7 @@ fn print_manual_config_error(e: &anyhow::Error) {
                 "\n  {} Failed to access config file: {} \n  Please check file permissions and run '{}' again",
                 style("Error").red().italic(),
                 err,
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
         Some(ConfigError::DirectoryError(msg)) => {
@@ -361,15 +229,15 @@ fn print_manual_config_error(e: &anyhow::Error) {
                 "\n  {} Failed to access config directory: {} \n  Please check directory permissions and run '{}' again",
                 style("Error").red().italic(),
                 msg,
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
         _ => {
             println!(
-                "\n  {} {} \n  We did not save your config, inspect your credentials\n   and run '{}' again to ensure goose can connect",
+                "\n  {} {} \n  We did not save your config, inspect your credentials\n   and run '{}' again to ensure ClipNote can connect",
                 style("Error").red().italic(),
                 e,
-                style("goose configure").cyan()
+                style("clipnote configure").cyan()
             );
         }
     }
@@ -381,7 +249,7 @@ fn print_keyring_error(msg: &str) {
         "\n  {} Failed to access secure storage (keyring): {} \n  Please check your system keychain and run '{}' again. \n  If your system is unable to use the keyring, please try setting secret key(s) via environment variables.",
         style("Error").red().italic(),
         msg,
-        style("goose configure").cyan()
+        style("clipnote configure").cyan()
     );
 }
 
@@ -391,7 +259,7 @@ fn print_keyring_error(msg: &str) {
         "\n  {} Failed to access Windows Credential Manager: {} \n  Please check Windows Credential Manager and run '{}' again. \n  If your system is unable to use the Credential Manager, please try setting secret key(s) via environment variables.",
         style("Error").red().italic(),
         msg,
-        style("goose configure").cyan()
+        style("clipnote configure").cyan()
     );
 }
 
@@ -401,7 +269,7 @@ fn print_keyring_error(msg: &str) {
         "\n  {} Failed to access secure storage: {} \n  Please check your system's secure storage and run '{}' again. \n  If your system is unable to use secure storage, please try setting secret key(s) via environment variables.",
         style("Error").red().italic(),
         msg,
-        style("goose configure").cyan()
+        style("clipnote configure").cyan()
     );
 }
 
@@ -420,17 +288,12 @@ async fn handle_existing_config() -> anyhow::Result<()> {
     );
     println!();
 
-    cliclack::intro(style(" goose-configure ").on_cyan().black())?;
+    cliclack::intro(style(" clipnote-configure ").on_cyan().black())?;
     let action = cliclack::select("What would you like to configure?")
         .item(
             "providers",
-            "Configure Providers",
-            "Change provider or update credentials",
-        )
-        .item(
-            "custom_providers",
-            "Custom Providers",
-            "Add custom provider with compatible API",
+            "AI Gateway",
+            "Update the gateway address or your seat key",
         )
         .item("add", "Add Extension", "Connect to a new extension")
         .item(
@@ -441,8 +304,8 @@ async fn handle_existing_config() -> anyhow::Result<()> {
         .item("remove", "Remove Extension", "Remove an extension")
         .item(
             "settings",
-            "goose settings",
-            "Set the goose mode, Tool Output, Tool Permissions, Experiment, goose recipe github repo and more",
+            "ClipNote settings",
+            "Set the ClipNote mode, Tool Output, Tool Permissions, Experiment, clipnote recipe github repo and more",
         )
         .interact()?;
 
@@ -452,7 +315,6 @@ async fn handle_existing_config() -> anyhow::Result<()> {
         "remove" => remove_extension_dialog(),
         "settings" => configure_settings_dialog().await,
         "providers" => configure_provider_dialog().await.map(|_| ()),
-        "custom_providers" => configure_custom_provider_dialog().await,
         _ => unreachable!(),
     }
 }
@@ -826,76 +688,12 @@ pub async fn configure_provider_dialog() -> anyhow::Result<bool> {
     // Get global config instance
     let config = Config::global();
 
-    let current_provider: Option<String> = config.get_goose_provider().ok();
-    let mut available_providers = providers().await;
-    available_providers.retain(|(provider, _)| {
-        provider.deprecated.is_none() || current_provider.as_deref() == Some(&provider.name)
-    });
-
-    available_providers.sort_by(|a, b| a.0.display_name.cmp(&b.0.display_name));
-
-    let provider_items: Vec<ProviderItem> = available_providers
-        .iter()
-        .map(|(p, _)| {
-            let description = match p
-                .deprecated
-                .as_ref()
-                .and_then(|deprecated| deprecated.replacement.as_deref())
-            {
-                Some(replacement) => {
-                    format!("{} Deprecated; use {replacement} instead.", p.description)
-                }
-                None => p.description.clone(),
-            };
-            (p.name.clone(), p.display_name.clone(), description)
-        })
-        .collect();
-
-    let default_provider = current_provider
-        .filter(|current_provider| {
-            available_providers
-                .iter()
-                .any(|(provider, _)| &provider.name == current_provider)
-        })
-        .unwrap_or_default();
-
-    let mut listed_items: Vec<_> = available_providers
-        .iter()
-        .zip(provider_choice_items(&provider_items))
-        .filter(|((provider, _), _)| provider.featured || provider.name == default_provider)
-        .map(|(_, item)| item)
-        .collect();
-    listed_items.push((
-        ProviderChoice::Search,
-        "Search all providers...".to_string(),
-        "Filter the complete provider list".to_string(),
-    ));
-
-    // cliclack 0.5.5 does not reset its private list offset when filtering a
-    // paginated select, so searching is a separate step.
-    let provider_name = match cliclack::select("Which model provider should we use?")
-        .initial_value(ProviderChoice::Provider(default_provider.clone()))
-        .items(&listed_items)
-        .interact()?
-    {
-        ProviderChoice::Search => {
-            let mut search_items = provider_items.clone();
-            for entry in catalog_directory().await {
-                let name = format!("{CATALOG_PROVIDER_PREFIX}{}", entry.id);
-                if !search_items
-                    .iter()
-                    .any(|(existing, _, _)| *existing == name)
-                {
-                    search_items.push((name, entry.name, entry.api_url));
-                }
-            }
-            search_provider_dialog(&search_items)?
+    let provider_name = AI_GATEWAY_PROVIDER_NAME.to_string();
+    if let Some(default_url) = option_env!("CLIPNOTE_GATEWAY_URL") {
+        if config.get_param::<String>(AI_GATEWAY_URL_KEY).is_err() {
+            config.set_param(AI_GATEWAY_URL_KEY, default_url)?;
         }
-        ProviderChoice::Provider(name) => name,
-        ProviderChoice::SearchAgain => {
-            unreachable!("SearchAgain entry is not added to the featured list")
-        }
-    };
+    }
 
     let provider_entry = get_from_registry(&provider_name).await?;
     let provider_meta = provider_entry.metadata();
@@ -1343,7 +1141,7 @@ pub fn configure_extensions_dialog() -> anyhow::Result<()> {
         .item(
             "built-in",
             "Built-in Extension",
-            "Use an extension that comes with goose",
+            "Use an extension that comes with ClipNote",
         )
         .item(
             "stdio",
@@ -1433,8 +1231,8 @@ pub async fn configure_settings_dialog() -> anyhow::Result<()> {
     #[allow(unused_mut)]
     let mut setting_select = cliclack::select("What setting would you like to configure?").item(
         "goose_mode",
-        "goose mode",
-        "Configure goose mode",
+        "ClipNote mode",
+        "Configure ClipNote mode",
     );
     #[cfg(feature = "telemetry")]
     {
@@ -1472,8 +1270,8 @@ pub async fn configure_settings_dialog() -> anyhow::Result<()> {
         )
         .item(
             "recipe",
-            "goose recipe github repo",
-            "goose will pull recipes from this repo if not found locally.",
+            "clipnote recipe github repo",
+            "ClipNote will pull recipes from this repo if not found locally.",
         )
         .interact()?;
 
@@ -1533,7 +1331,7 @@ pub fn configure_goose_mode_dialog() -> anyhow::Result<()> {
 }
 
 fn select_goose_mode() -> anyhow::Result<GooseMode> {
-    let mode = cliclack::select("Which goose mode would you like to configure?")
+    let mode = cliclack::select("Which ClipNote mode would you like to configure?")
         .initial_value(GooseMode::Auto)
         .item(
             GooseMode::Auto,
@@ -1581,14 +1379,14 @@ pub fn configure_telemetry_dialog() -> anyhow::Result<()> {
 
     let _ = cliclack::log::info(format!("Current telemetry status: {}", current_status));
 
-    let enabled = cliclack::confirm("Share anonymous usage data to help improve goose?")
+    let enabled = cliclack::confirm("Share anonymous usage data to help improve ClipNote?")
         .initial_value(current_choice.unwrap_or(true))
         .interact()?;
 
     config.set_param(TELEMETRY_ENABLED_KEY, enabled)?;
 
     if enabled {
-        cliclack::outro("Telemetry enabled - thank you for helping improve goose!")?;
+        cliclack::outro("Telemetry enabled - thank you for helping improve ClipNote!")?;
     } else {
         cliclack::outro("Telemetry disabled")?;
     }
@@ -1638,7 +1436,9 @@ pub fn configure_keyring_dialog() -> anyhow::Result<()> {
         );
     }
 
-    let currently_disabled = config.get_param::<String>("GOOSE_DISABLE_KEYRING").is_ok();
+    let currently_disabled = config
+        .get_param::<String>("GOOSE_DISABLE_KEYRING")
+        .map_or(true, |value| value == "true" || value == "1");
 
     let current_status = if currently_disabled {
         "Disabled (using file-based storage)"
@@ -1656,13 +1456,13 @@ pub fn configure_keyring_dialog() -> anyhow::Result<()> {
     let storage_option = cliclack::select("How would you like to store secrets?")
         .item(
             "keyring",
-            "System Keyring (recommended)",
+            "System Keyring",
             "Use secure system keyring for storing API keys and secrets",
         )
         .item(
             "file",
-            "File-based Storage",
-            "Store secrets in a local file (useful when keyring access is restricted)",
+            "File-based Storage (default)",
+            "Store secrets in a local file, without keychain prompts",
         )
         .interact()?;
 
@@ -1671,8 +1471,9 @@ pub fn configure_keyring_dialog() -> anyhow::Result<()> {
             // Set to empty string to enable keyring (absence or empty = enabled)
             config.set_param("GOOSE_DISABLE_KEYRING", Value::String("".to_string()))?;
             cliclack::outro("Secret storage set to system keyring (secure)")?;
-            let _ =
-                cliclack::log::info("You may need to restart goose for this change to take effect");
+            let _ = cliclack::log::info(
+                "You may need to restart ClipNote for this change to take effect",
+            );
         }
         "file" => {
             // Set the disable flag to use file storage
@@ -1681,8 +1482,9 @@ pub fn configure_keyring_dialog() -> anyhow::Result<()> {
                 "Secret storage set to file ({}). Keep this file secure!",
                 secrets_path.display(),
             ))?;
-            let _ =
-                cliclack::log::info("You may need to restart goose for this change to take effect");
+            let _ = cliclack::log::info(
+                "You may need to restart ClipNote for this change to take effect",
+            );
         }
         _ => unreachable!(),
     };
@@ -1906,7 +1708,7 @@ fn configure_recipe_dialog() -> anyhow::Result<()> {
         .ok()
         .or_else(|| config.get_param(key_name).unwrap_or(None));
     let mut recipe_repo_input = cliclack::input(
-        "Enter your goose recipe GitHub repo (owner/repo): eg: my_org/goose-recipes",
+        "Enter your clipnote recipe GitHub repo (owner/repo): eg: my_org/goose-recipes",
     )
     .required(false);
     if let Some(recipe_repo) = default_recipe_repo {
@@ -1946,7 +1748,7 @@ pub fn configure_max_turns_dialog() -> anyhow::Result<()> {
     config.set_param("GOOSE_MAX_TURNS", max_turns)?;
 
     cliclack::outro(format!(
-        "Set maximum turns to {} - goose will ask for input after {} consecutive actions",
+        "Set maximum turns to {} - ClipNote will ask for input after {} consecutive actions",
         max_turns, max_turns
     ))?;
 
@@ -2022,7 +1824,7 @@ pub async fn handle_openrouter_auth() -> anyhow::Result<()> {
                         println!("✓ Developer extension enabled");
                     }
 
-                    cliclack::outro("OpenRouter setup complete! You can now use goose.")?;
+                    cliclack::outro("OpenRouter setup complete! You can now use ClipNote.")?;
                 }
                 Err(e) => {
                     eprintln!("⚠️  Configuration test failed: {}", e);
@@ -2092,7 +1894,7 @@ pub async fn handle_tetrate_auth() -> anyhow::Result<()> {
                     }
 
                     cliclack::outro(
-                        "Tetrate Agent Router Service setup complete! You can now use goose.",
+                        "Tetrate Agent Router Service setup complete! You can now use ClipNote.",
                     )?;
                 }
                 Err(e) => {
@@ -2206,14 +2008,15 @@ fn add_provider() -> anyhow::Result<()> {
     let mut auth: Option<AuthConfig> = None;
 
     if requires_auth {
-        let auth_mode = cliclack::select("How should goose obtain credentials for this provider?")
-            .item("static", "Static API key", "Enter a fixed API key now")
-            .item(
-                "command",
-                "Command (refreshable)",
-                "Run a command to fetch/refresh a short-lived credential",
-            )
-            .interact()?;
+        let auth_mode =
+            cliclack::select("How should ClipNote obtain credentials for this provider?")
+                .item("static", "Static API key", "Enter a fixed API key now")
+                .item(
+                    "command",
+                    "Command (refreshable)",
+                    "Run a command to fetch/refresh a short-lived credential",
+                )
+                .interact()?;
 
         if auth_mode == "command" {
             let command: String = cliclack::input("Command to run for the credential:")
@@ -2471,26 +2274,5 @@ mod tests {
         configure_first_time_goose_mode(&config, no_prompt).unwrap();
 
         assert_eq!(config.get_goose_mode().unwrap(), GooseMode::SmartApprove);
-    }
-
-    #[test]
-    fn fuzzy_provider_filter_keeps_relevant_matches_ranked_first() {
-        let items = vec![
-            (
-                "anthropic".to_string(),
-                "Anthropic".to_string(),
-                String::new(),
-            ),
-            (
-                "openrouter".to_string(),
-                "OpenRouter".to_string(),
-                String::new(),
-            ),
-            ("openai".to_string(), "OpenAI".to_string(), String::new()),
-        ];
-
-        let filtered = fuzzy_filter_provider_items(&items, "open ai");
-
-        assert_eq!(filtered.first().map(|item| item.0.as_str()), Some("openai"));
     }
 }

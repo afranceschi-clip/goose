@@ -1,9 +1,9 @@
 {
   "name": "goose-app",
-  "productName": "Goose",
-  "desktopName": "Goose.desktop",
+  "productName": "ClipNote",
+  "desktopName": "ClipNote.desktop",
   "version": "1.64.0",
-  "description": "Goose App",
+  "description": "ClipNote",
   "engines": {
     "node": "^24.22.3",
     "pnpm": ">=10.30.0"

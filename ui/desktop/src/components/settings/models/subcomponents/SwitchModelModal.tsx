@@ -28,6 +28,7 @@ import Model, {
 } from '../modelInterface';
 import { getPredefinedModelsFromEnv, shouldShowPredefinedModels } from '../predefinedModelsUtils';
 import type { ProviderDetails, ProviderType, ThinkingEffort } from '../../../../types/providers';
+import { GATEWAY_PROVIDER_ID } from '../../../../constants/gateway';
 import { trackModelChanged } from '../../../../utils/analytics';
 import { addToRecentModels } from '../../../../utils/recentModels';
 
@@ -99,10 +100,6 @@ const i18n = defineMessages({
   selectThinkingLevel: {
     id: 'switchModelModal.selectThinkingLevel',
     defaultMessage: 'Select thinking level',
-  },
-  useOtherProvider: {
-    id: 'switchModelModal.useOtherProvider',
-    defaultMessage: 'Use other provider',
   },
   providerPlaceholder: {
     id: 'switchModelModal.providerPlaceholder',
@@ -488,18 +485,17 @@ export const SwitchModelModal = ({
     (async () => {
       try {
         const providersResponse = await acpListProviderDetails();
-        const activeProviders = providersResponse.filter((provider) => provider.is_configured);
+        const activeProviders = providersResponse.filter(
+          (provider) => provider.is_configured && provider.name === GATEWAY_PROVIDER_ID
+        );
         setActiveProvidersList(activeProviders);
-        setProviderOptions([
-          ...activeProviders.map(({ metadata, name }) => ({
+        setProviderOptions(
+          activeProviders.map(({ metadata, name }) => ({
             value: name,
             label: metadata.display_name,
-          })),
-          {
-            value: 'configure_providers',
-            label: intl.formatMessage(i18n.useOtherProvider),
-          },
-        ]);
+          }))
+        );
+        setProvider((current) => current ?? GATEWAY_PROVIDER_ID);
       } catch (error: unknown) {
         console.error('Failed to query providers:', error);
       }
@@ -818,30 +814,26 @@ export const SwitchModelModal = ({
           ) : (
             /* Manual Provider/Model Selection */
             <div className="w-full flex flex-col gap-4">
-              <div>
-                <Select
-                  options={providerOptions}
-                  value={providerOptions.find((option) => option.value === provider) || null}
-                  onChange={(newValue: unknown) => {
-                    const option = newValue as { value: string; label: string } | null;
-                    if (option?.value === 'configure_providers') {
-                      // Navigate to ConfigureProviders view
-                      setView('ConfigureProviders');
-                      onClose(); // Close the current modal
-                    } else {
+              {providerOptions.length > 1 && (
+                <div>
+                  <Select
+                    options={providerOptions}
+                    value={providerOptions.find((option) => option.value === provider) || null}
+                    onChange={(newValue: unknown) => {
+                      const option = newValue as { value: string; label: string } | null;
                       setProvider(option?.value || null);
                       setModel('');
                       setIsCustomModel(false);
                       setUserClearedModel(false);
-                    }
-                  }}
-                  placeholder={intl.formatMessage(i18n.providerPlaceholder)}
-                  isClearable
-                />
-                {attemptedSubmit && validationErrors.provider && (
-                  <div className="text-red-500 text-sm mt-1">{validationErrors.provider}</div>
-                )}
-              </div>
+                    }}
+                    placeholder={intl.formatMessage(i18n.providerPlaceholder)}
+                    isClearable
+                  />
+                  {attemptedSubmit && validationErrors.provider && (
+                    <div className="text-red-500 text-sm mt-1">{validationErrors.provider}</div>
+                  )}
+                </div>
+              )}
 
               {provider && (
                 <>

@@ -1,6 +1,14 @@
 import { useEffect, useEffectEvent, useState, useRef, type RefObject } from 'react';
 import { IpcRendererEvent } from 'electron';
-import { HashRouter, Routes, Route, useNavigate, useLocation, useSearchParams } from 'react-router';
+import {
+  HashRouter,
+  Navigate,
+  Routes,
+  Route,
+  useNavigate,
+  useLocation,
+  useSearchParams,
+} from 'react-router';
 import { ErrorUI } from './components/ErrorBoundary';
 import { ExtensionInstallModal } from './components/ExtensionInstallModal';
 import RecipeParamsModalContainer from './components/RecipeParamsModalContainer';
@@ -12,7 +20,6 @@ import {
 } from './acp/errors';
 import { toast, ToastContainer } from 'react-toastify';
 import AnnouncementModal from './components/AnnouncementModal';
-import TelemetryConsentPrompt from './components/TelemetryConsentPrompt';
 import OnboardingGuard from './components/onboarding/OnboardingGuard';
 import { createSession } from './sessions';
 import { acpListSessions, acpDeleteSession, acpGetSessionListItem } from './acp/sessions';
@@ -30,7 +37,6 @@ interface PairRouteState {
 import SettingsView, { SettingsViewOptions } from './components/settings/SettingsView';
 import SessionsView from './components/sessions/SessionsView';
 import SchedulesView from './components/schedule/SchedulesView';
-import ProviderSettings from './components/settings/providers/ProviderSettingsPage';
 import { AppLayout } from './components/Layout/AppLayout';
 import { ChatProvider, DEFAULT_CHAT_TITLE } from './contexts/ChatContext';
 import LauncherView from './components/LauncherView';
@@ -276,25 +282,6 @@ const PermissionRoute = () => {
         }
       }}
     />
-  );
-};
-
-const ConfigureProvidersRoute = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  const closeProviderSettings = () => {
-    if (location.key === 'default') {
-      navigate('/settings', { replace: true, state: { section: 'models' } });
-    } else {
-      navigate(-1);
-    }
-  };
-
-  return (
-    <div className="w-screen h-screen bg-background-primary">
-      <ProviderSettings onClose={closeProviderSettings} isOnboarding={false} />
-    </div>
   );
 };
 
@@ -669,7 +656,10 @@ export function AppInner() {
         <div style={{ position: 'relative', width: '100%', height: '100%' }}>
           <Routes>
             <Route path="launcher" element={<LauncherView />} />
-            <Route path="configure-providers" element={<ConfigureProvidersRoute />} />
+            <Route
+              path="configure-providers"
+              element={<Navigate to="/settings" replace state={{ section: 'models' }} />}
+            />
             <Route path="standalone-app" element={<StandaloneAppView />} />
             <Route
               path="/"
@@ -726,7 +716,6 @@ export default function App() {
             <AppInner />
           </HashRouter>
           <AnnouncementModal />
-          <TelemetryConsentPrompt />
         </ModelAndProviderProvider>
       </FeaturesProvider>
     </ThemeProvider>

@@ -908,6 +908,36 @@
   "finalOutputLine.returning": {
     "defaultMessage": "Đang trả về kết quả có cấu trúc…"
   },
+  "gatewayConnectForm.connect": {
+    "defaultMessage": "Connect"
+  },
+  "gatewayConnectForm.connecting": {
+    "defaultMessage": "Connecting..."
+  },
+  "gatewayConnectForm.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Check that you copied it whole."
+  },
+  "gatewayConnectForm.invalidUrl": {
+    "defaultMessage": "Enter a valid address, like https://ai-gateway.example.com"
+  },
+  "gatewayConnectForm.keyLabel": {
+    "defaultMessage": "Your key"
+  },
+  "gatewayConnectForm.keyPlaceholder": {
+    "defaultMessage": "Paste the key from your seat"
+  },
+  "gatewayConnectForm.noModels": {
+    "defaultMessage": "Your seat has no models yet. Ask the gateway admin to give you access."
+  },
+  "gatewayConnectForm.unknown": {
+    "defaultMessage": "Could not connect to the gateway: {detail}"
+  },
+  "gatewayConnectForm.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
+  "gatewayConnectForm.urlLabel": {
+    "defaultMessage": "Gateway address"
+  },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "Không thể chuyển sang {branch}"
   },
@@ -2144,9 +2174,6 @@
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Tra cứu tên nhà cung cấp"
   },
-  "modelSettingsButtons.configureProviders": {
-    "defaultMessage": "Cấu hình nhà cung cấp"
-  },
   "modelSettingsButtons.switchModels": {
     "defaultMessage": "Chuyển đổi mô hình"
   },
@@ -2323,12 +2350,6 @@
   },
   "modelsBottomBar.selectModel": {
     "defaultMessage": "Chọn mô hình"
-  },
-  "modelsSection.resetDescription": {
-    "defaultMessage": "Xóa các cài đặt mô hình và nhà cung cấp đã chọn để bắt đầu lại từ đầu"
-  },
-  "modelsSection.resetTitle": {
-    "defaultMessage": "Đặt lại nhà cung cấp và mô hình"
   },
   "navigation.itemApps": {
     "defaultMessage": "Ứng dụng"
@@ -3587,6 +3608,69 @@
   "searchBar.previous": {
     "defaultMessage": "Trước đó ({shortcut})"
   },
+  "seatSettings.address": {
+    "defaultMessage": "Gateway address"
+  },
+  "seatSettings.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "seatSettings.changeKey": {
+    "defaultMessage": "Change key"
+  },
+  "seatSettings.description": {
+    "defaultMessage": "The AI Gateway connection this app uses."
+  },
+  "seatSettings.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Your previous key is still in use."
+  },
+  "seatSettings.key": {
+    "defaultMessage": "Key"
+  },
+  "seatSettings.newKeyPlaceholder": {
+    "defaultMessage": "Paste your new key"
+  },
+  "seatSettings.quotaExceededAudit": {
+    "defaultMessage": "You are over your spending cap, but your seat is not blocked."
+  },
+  "seatSettings.quotaExceededBlocked": {
+    "defaultMessage": "You reached your spending cap. Ask the gateway admin to raise it."
+  },
+  "seatSettings.quotaLoading": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.quotaRemaining": {
+    "defaultMessage": "{remaining} left of {limit}"
+  },
+  "seatSettings.quotaResets": {
+    "defaultMessage": "Resets on {date}"
+  },
+  "seatSettings.quotaTitle": {
+    "defaultMessage": "Spending"
+  },
+  "seatSettings.quotaUnavailable": {
+    "defaultMessage": "Can't show your spending right now."
+  },
+  "seatSettings.quotaUnlimited": {
+    "defaultMessage": "Your seat has no spending cap."
+  },
+  "seatSettings.save": {
+    "defaultMessage": "Save key"
+  },
+  "seatSettings.saved": {
+    "defaultMessage": "Key updated."
+  },
+  "seatSettings.saving": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.title": {
+    "defaultMessage": "Your seat"
+  },
+  "seatSettings.unknownError": {
+    "defaultMessage": "Could not check the key: {detail}"
+  },
+  "seatSettings.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
   "secureStorageNotice.defaultMessage": {
     "defaultMessage": "Khóa được lưu trữ an toàn trong keychain"
   },
@@ -3881,18 +3965,6 @@
   "settings.dockIcon.title": {
     "defaultMessage": "Biểu tượng dock"
   },
-  "settings.help.description": {
-    "defaultMessage": "Giúp chúng tôi cải thiện goose bằng cách báo cáo sự cố hoặc yêu cầu tính năng mới"
-  },
-  "settings.help.reportBug": {
-    "defaultMessage": "Báo cáo lỗi"
-  },
-  "settings.help.requestFeature": {
-    "defaultMessage": "Yêu cầu tính năng"
-  },
-  "settings.help.title": {
-    "defaultMessage": "Trợ giúp & phản hồi"
-  },
   "settings.language.description": {
     "defaultMessage": "Chọn ngôn ngữ hiển thị cho goose"
   },
@@ -4034,9 +4106,6 @@
   "settingsView.tabApp": {
     "defaultMessage": "Ứng dụng"
   },
-  "settingsView.tabAuth": {
-    "defaultMessage": "Xác thực"
-  },
   "settingsView.tabChat": {
     "defaultMessage": "Trò chuyện"
   },
@@ -4054,6 +4123,9 @@
   },
   "settingsView.tabPrompts": {
     "defaultMessage": "Lời nhắc"
+  },
+  "settingsView.tabSeat": {
+    "defaultMessage": "My seat"
   },
   "settingsView.title": {
     "defaultMessage": "Cài đặt"
@@ -4358,9 +4430,6 @@
   "switchModelModal.typeModelName": {
     "defaultMessage": "Nhập tên mô hình tại đây"
   },
-  "switchModelModal.useOtherProvider": {
-    "defaultMessage": "Sử dụng nhà cung cấp khác"
-  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Bạn có muốn chia sẻ dữ liệu sử dụng ẩn danh để giúp cải thiện goose không? Chúng tôi không bao giờ thu thập các cuộc trò chuyện, mã hoặc dữ liệu cá nhân của bạn."
   },
@@ -4399,9 +4468,6 @@
   },
   "telemetrySettings.updateError": {
     "defaultMessage": "Không thể cập nhật cài đặt đo từ xa."
-  },
-  "themeSelector.aura": {
-    "defaultMessage": "Aura"
   },
   "themeSelector.dark": {
     "defaultMessage": "Tối"

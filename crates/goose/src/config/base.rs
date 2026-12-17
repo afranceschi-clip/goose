@@ -162,13 +162,13 @@ fn system_config_path() -> PathBuf {
 
     #[cfg(unix)]
     {
-        PathBuf::from("/etc/goose/config.yaml")
+        PathBuf::from("/etc/clipnote/config.yaml")
     }
     #[cfg(windows)]
     {
         env::var("PROGRAMDATA")
-            .map(|d| PathBuf::from(d).join("goose").join("config.yaml"))
-            .unwrap_or_else(|_| PathBuf::from(r"C:\ProgramData\goose\config.yaml"))
+            .map(|d| PathBuf::from(d).join("clipnote").join("config.yaml"))
+            .unwrap_or_else(|_| PathBuf::from(r"C:\ProgramData\clipnote\config.yaml"))
     }
 }
 
@@ -216,10 +216,12 @@ impl Default for Config {
             generation: AtomicU64::new(0),
         };
 
+        // ClipNote: secrets go to a file unless GOOSE_DISABLE_KEYRING is explicitly set to an
+        // empty or false value in the config file.
         let keyring_disabled = env::var("GOOSE_DISABLE_KEYRING").is_ok()
             || no_secrets_config
                 .get_param::<serde_yaml::Value>("GOOSE_DISABLE_KEYRING")
-                .is_ok_and(|v| keyring_disabled_value(&v));
+                .map_or(true, |v| keyring_disabled_value(&v));
         let secrets = secret_storage(&config_dir, keyring_disabled, default_keyring_service());
         Self {
             config_paths,

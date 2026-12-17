@@ -142,6 +142,19 @@ async function waitForProviderInventoryRefresh(
   throw new Error(`Timed out while checking ${entry.providerName}`);
 }
 
+export async function acpWaitForProviderRefresh(
+  providerId: string,
+  signal?: globalThis.AbortSignal
+): Promise<ProviderDetails> {
+  const client = await getAcpClient();
+  return waitForProviderInventoryRefresh(client, providerId, true, signal);
+}
+
+export async function acpGatewayQuota(candidate?: { url: string; apiKey: string }) {
+  const client = await getAcpClient();
+  return client.goose.gatewayQuota_unstable(candidate ?? {});
+}
+
 export async function acpRefreshProviderDetails(
   providerId: string,
   signal?: globalThis.AbortSignal

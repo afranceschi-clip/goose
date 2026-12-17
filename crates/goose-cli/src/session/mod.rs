@@ -802,7 +802,7 @@ impl CliSession {
                     None => {
                         output::render_error(
                             "No editor found. Set one with:\n  \
-                                 goose configure set goose_prompt_editor \"vim\"\n  \
+                                 clipnote configure set goose_prompt_editor \"vim\"\n  \
                                  or set $VISUAL or $EDITOR in your shell.",
                         );
                     }
@@ -920,7 +920,7 @@ impl CliSession {
             .update_goose_mode(mode, &self.session_id)
             .await?;
         config.set_goose_mode(mode)?;
-        output::goose_mode_message(&format!("Goose mode set to '{mode}'"));
+        output::goose_mode_message(&format!("ClipNote mode set to '{mode}'"));
         Ok(())
     }
 
@@ -1048,7 +1048,7 @@ impl CliSession {
             Err(e) => {
                 output::render_error(&format!(
                     "Cannot switch to provider '{}': {}\n\
-                         Set credentials via `goose configure` or the appropriate environment variable.\n\
+                         Set credentials via `clipnote configure` or the appropriate environment variable.\n\
                          Session continues with current provider '{}'.",
                     target_provider_name, e, current_provider_name
                 ));
@@ -2299,7 +2299,7 @@ fn prompt_tool_confirmation(request: &ToolConfirmationRequest) -> Result<Permiss
     let prompt = if request.prompt.is_some() {
         "Do you allow this tool call?".to_string()
     } else {
-        "Goose would like to call the above tool, do you allow?".to_string()
+        "ClipNote would like to call the above tool, do you allow?".to_string()
     };
 
     let permission_result = if request.prompt.is_none() {

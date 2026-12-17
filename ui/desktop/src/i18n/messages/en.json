@@ -1304,6 +1304,36 @@
   "finalOutputLine.returning": {
     "defaultMessage": "Returning structured result…"
   },
+  "gatewayConnectForm.connect": {
+    "defaultMessage": "Connect"
+  },
+  "gatewayConnectForm.connecting": {
+    "defaultMessage": "Connecting..."
+  },
+  "gatewayConnectForm.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Check that you copied it whole."
+  },
+  "gatewayConnectForm.invalidUrl": {
+    "defaultMessage": "Enter a valid address, like https://ai-gateway.example.com"
+  },
+  "gatewayConnectForm.keyLabel": {
+    "defaultMessage": "Your key"
+  },
+  "gatewayConnectForm.keyPlaceholder": {
+    "defaultMessage": "Paste the key from your seat"
+  },
+  "gatewayConnectForm.noModels": {
+    "defaultMessage": "Your seat has no models yet. Ask the gateway admin to give you access."
+  },
+  "gatewayConnectForm.unknown": {
+    "defaultMessage": "Could not connect to the gateway: {detail}"
+  },
+  "gatewayConnectForm.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
+  "gatewayConnectForm.urlLabel": {
+    "defaultMessage": "Gateway address"
+  },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "Failed to switch to {branch}"
   },
@@ -2234,9 +2264,6 @@
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Provider name lookup"
   },
-  "modelSettingsButtons.configureProviders": {
-    "defaultMessage": "Configure providers"
-  },
   "modelSettingsButtons.switchModels": {
     "defaultMessage": "Switch models"
   },
@@ -2417,12 +2444,6 @@
   "modelsBottomBar.selectModel": {
     "defaultMessage": "Select Model"
   },
-  "modelsSection.resetDescription": {
-    "defaultMessage": "Clear your selected model and provider settings to start fresh"
-  },
-  "modelsSection.resetTitle": {
-    "defaultMessage": "Reset Provider and Model"
-  },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
   },
@@ -2496,10 +2517,10 @@
     "defaultMessage": "Retry"
   },
   "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Your local AI agent. Connect an AI model provider to get started."
+    "defaultMessage": "Connect to the AI Gateway with the key from your seat to get started."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Welcome to goose"
+    "defaultMessage": "Welcome to ClipNote"
   },
   "onboardingSuccess.allSet": {
     "defaultMessage": "You're all set to start using goose."
@@ -3692,6 +3713,69 @@
   "searchBar.previous": {
     "defaultMessage": "Previous ({shortcut})"
   },
+  "seatSettings.address": {
+    "defaultMessage": "Gateway address"
+  },
+  "seatSettings.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "seatSettings.changeKey": {
+    "defaultMessage": "Change key"
+  },
+  "seatSettings.description": {
+    "defaultMessage": "The AI Gateway connection this app uses."
+  },
+  "seatSettings.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Your previous key is still in use."
+  },
+  "seatSettings.key": {
+    "defaultMessage": "Key"
+  },
+  "seatSettings.newKeyPlaceholder": {
+    "defaultMessage": "Paste your new key"
+  },
+  "seatSettings.quotaExceededAudit": {
+    "defaultMessage": "You are over your spending cap, but your seat is not blocked."
+  },
+  "seatSettings.quotaExceededBlocked": {
+    "defaultMessage": "You reached your spending cap. Ask the gateway admin to raise it."
+  },
+  "seatSettings.quotaLoading": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.quotaRemaining": {
+    "defaultMessage": "{remaining} left of {limit}"
+  },
+  "seatSettings.quotaResets": {
+    "defaultMessage": "Resets on {date}"
+  },
+  "seatSettings.quotaTitle": {
+    "defaultMessage": "Spending"
+  },
+  "seatSettings.quotaUnavailable": {
+    "defaultMessage": "Can't show your spending right now."
+  },
+  "seatSettings.quotaUnlimited": {
+    "defaultMessage": "Your seat has no spending cap."
+  },
+  "seatSettings.save": {
+    "defaultMessage": "Save key"
+  },
+  "seatSettings.saved": {
+    "defaultMessage": "Key updated."
+  },
+  "seatSettings.saving": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.title": {
+    "defaultMessage": "Your seat"
+  },
+  "seatSettings.unknownError": {
+    "defaultMessage": "Could not check the key: {detail}"
+  },
+  "seatSettings.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
   "secureStorageNotice.defaultMessage": {
     "defaultMessage": "Keys are stored securely in the keychain"
   },
@@ -4076,18 +4160,6 @@
   "settings.dockIcon.title": {
     "defaultMessage": "Dock icon"
   },
-  "settings.help.description": {
-    "defaultMessage": "Help us improve goose by reporting issues or requesting new features"
-  },
-  "settings.help.reportBug": {
-    "defaultMessage": "Report a Bug"
-  },
-  "settings.help.requestFeature": {
-    "defaultMessage": "Request a Feature"
-  },
-  "settings.help.title": {
-    "defaultMessage": "Help & feedback"
-  },
   "settings.language.description": {
     "defaultMessage": "Choose the display language for goose"
   },
@@ -4229,9 +4301,6 @@
   "settingsView.tabApp": {
     "defaultMessage": "App"
   },
-  "settingsView.tabAuth": {
-    "defaultMessage": "Auth"
-  },
   "settingsView.tabChat": {
     "defaultMessage": "Chat"
   },
@@ -4249,6 +4318,9 @@
   },
   "settingsView.tabPrompts": {
     "defaultMessage": "Prompts"
+  },
+  "settingsView.tabSeat": {
+    "defaultMessage": "My seat"
   },
   "settingsView.title": {
     "defaultMessage": "Settings"
@@ -4553,9 +4625,6 @@
   "switchModelModal.typeModelName": {
     "defaultMessage": "Type model name here"
   },
-  "switchModelModal.useOtherProvider": {
-    "defaultMessage": "Use other provider"
-  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Would you like to share anonymous usage data to help improve goose? We never collect your conversations, code, or personal data."
   },
@@ -4594,9 +4663,6 @@
   },
   "telemetrySettings.updateError": {
     "defaultMessage": "Failed to update telemetry settings."
-  },
-  "themeSelector.aura": {
-    "defaultMessage": "Aura"
   },
   "themeSelector.dark": {
     "defaultMessage": "Dark"

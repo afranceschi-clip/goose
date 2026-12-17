@@ -8,6 +8,7 @@ let cfg = {
   asar: true,
   extraResource: ['src/bin', 'src/images', 'src/app-update.yml'],
   icon: 'src/images/icon',
+  appBundleId: 'com.payclip.clipnote',
   // Windows specific configuration
   win32: {
     icon: 'src/images/icon.ico',
@@ -19,8 +20,8 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'GooseProtocol',
-      schemes: ['goose'],
+      name: 'ClipNoteProtocol',
+      schemes: ['clipnote'],
     },
   ],
   // macOS Info.plist extensions for drag-and-drop support
@@ -36,9 +37,9 @@ let cfg = {
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
     NSMicrophoneUsageDescription:
-      'Goose needs access to your microphone for voice dictation.',
+      'ClipNote needs access to your microphone for voice dictation.',
     NSAppleEventsUsageDescription:
-      'Goose needs access to send Apple Events to control other apps on your behalf.',
+      'ClipNote needs access to send Apple Events to control other apps on your behalf.',
   },
 };
 
@@ -95,7 +96,7 @@ module.exports = {
     {
       name: '@electron-forge/maker-deb',
       config: {
-        name: 'Goose',
+        name: 'ClipNote',
         bin: 'Goose',
         maintainer: 'AAIF (Agentic AI Foundation)',
         homepage: 'https://goose-docs.ai/',
@@ -111,7 +112,7 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {
-        name: 'Goose',
+        name: 'ClipNote',
         bin: 'Goose',
         maintainer: 'AAIF (Agentic AI Foundation)',
         homepage: 'https://goose-docs.ai/',

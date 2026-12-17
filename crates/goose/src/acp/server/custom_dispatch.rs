@@ -334,6 +334,14 @@ impl AcpConnection {
         self.on_check_provider_readiness(req).await
     }
 
+    #[custom_method(GatewayQuotaRequest)]
+    async fn dispatch_gateway_quota(
+        &self,
+        req: GatewayQuotaRequest,
+    ) -> Result<GatewayQuotaResponse, agent_client_protocol::Error> {
+        self.on_gateway_quota(req).await
+    }
+
     #[custom_method(ProviderConfigReadRequest)]
     async fn dispatch_read_provider_config(
         &self,

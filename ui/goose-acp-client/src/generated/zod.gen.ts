@@ -955,6 +955,27 @@ export const zProviderReadinessCheckResponse_unstable = z.object({
 });
 
 /**
+ * Read the AI Gateway seat's spending quota. `available` is false when the gateway
+ * could not report it (the client must show nothing, not zero). With `url` and `api_key`
+ * it checks those credentials without saving them.
+ */
+export const zGatewayQuotaRequest_unstable = z.object({
+    url: z.string().nullish(),
+    apiKey: z.string().nullish()
+});
+
+export const zGatewayQuotaResponse_unstable = z.object({
+    available: z.boolean(),
+    limited: z.boolean(),
+    limit: z.number().nullish(),
+    spent: z.number().nullish(),
+    remaining: z.number().nullish(),
+    exceeded: z.boolean(),
+    action: z.string().nullish(),
+    resetsAt: z.string().nullish()
+});
+
+/**
  * Read saved configuration field values for one provider.
  */
 export const zProviderConfigReadRequest_unstable = z.object({
@@ -2398,6 +2419,7 @@ export const zExtRequest = z.object({
             zCustomProviderDeleteRequest_unstable,
             zRefreshProviderInventoryRequest_unstable,
             zProviderReadinessCheckRequest_unstable,
+            zGatewayQuotaRequest_unstable,
             zProviderConfigReadRequest_unstable,
             zProviderConfigStatusRequest_unstable,
             zProviderConfigSaveRequest_unstable,
@@ -2511,6 +2533,7 @@ export const zExtResponse = z.union([
                 zCustomProviderDeleteResponse_unstable,
                 zRefreshProviderInventoryResponse_unstable,
                 zProviderReadinessCheckResponse_unstable,
+                zGatewayQuotaResponse_unstable,
                 zProviderConfigReadResponse_unstable,
                 zProviderConfigStatusResponse_unstable,
                 zProviderConfigChangeResponse_unstable,

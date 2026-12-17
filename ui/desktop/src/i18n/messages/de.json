@@ -908,6 +908,36 @@
   "finalOutputLine.returning": {
     "defaultMessage": "Strukturiertes Ergebnis wird zurückgegeben…"
   },
+  "gatewayConnectForm.connect": {
+    "defaultMessage": "Connect"
+  },
+  "gatewayConnectForm.connecting": {
+    "defaultMessage": "Connecting..."
+  },
+  "gatewayConnectForm.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Check that you copied it whole."
+  },
+  "gatewayConnectForm.invalidUrl": {
+    "defaultMessage": "Enter a valid address, like https://ai-gateway.example.com"
+  },
+  "gatewayConnectForm.keyLabel": {
+    "defaultMessage": "Your key"
+  },
+  "gatewayConnectForm.keyPlaceholder": {
+    "defaultMessage": "Paste the key from your seat"
+  },
+  "gatewayConnectForm.noModels": {
+    "defaultMessage": "Your seat has no models yet. Ask the gateway admin to give you access."
+  },
+  "gatewayConnectForm.unknown": {
+    "defaultMessage": "Could not connect to the gateway: {detail}"
+  },
+  "gatewayConnectForm.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
+  "gatewayConnectForm.urlLabel": {
+    "defaultMessage": "Gateway address"
+  },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "Wechsel zu {branch} fehlgeschlagen"
   },
@@ -2144,9 +2174,6 @@
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Anbietername-Suche"
   },
-  "modelSettingsButtons.configureProviders": {
-    "defaultMessage": "Anbieter konfigurieren"
-  },
   "modelSettingsButtons.switchModels": {
     "defaultMessage": "Modelle wechseln"
   },
@@ -2323,12 +2350,6 @@
   },
   "modelsBottomBar.selectModel": {
     "defaultMessage": "Modell auswählen"
-  },
-  "modelsSection.resetDescription": {
-    "defaultMessage": "Löschen Sie Ihre ausgewählten Modell- und Anbietereinstellungen, um neu zu beginnen"
-  },
-  "modelsSection.resetTitle": {
-    "defaultMessage": "Anbieter und Modell zurücksetzen"
   },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
@@ -3587,6 +3608,69 @@
   "searchBar.previous": {
     "defaultMessage": "Zurück ({shortcut})"
   },
+  "seatSettings.address": {
+    "defaultMessage": "Gateway address"
+  },
+  "seatSettings.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "seatSettings.changeKey": {
+    "defaultMessage": "Change key"
+  },
+  "seatSettings.description": {
+    "defaultMessage": "The AI Gateway connection this app uses."
+  },
+  "seatSettings.invalidKey": {
+    "defaultMessage": "The gateway rejected this key. Your previous key is still in use."
+  },
+  "seatSettings.key": {
+    "defaultMessage": "Key"
+  },
+  "seatSettings.newKeyPlaceholder": {
+    "defaultMessage": "Paste your new key"
+  },
+  "seatSettings.quotaExceededAudit": {
+    "defaultMessage": "You are over your spending cap, but your seat is not blocked."
+  },
+  "seatSettings.quotaExceededBlocked": {
+    "defaultMessage": "You reached your spending cap. Ask the gateway admin to raise it."
+  },
+  "seatSettings.quotaLoading": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.quotaRemaining": {
+    "defaultMessage": "{remaining} left of {limit}"
+  },
+  "seatSettings.quotaResets": {
+    "defaultMessage": "Resets on {date}"
+  },
+  "seatSettings.quotaTitle": {
+    "defaultMessage": "Spending"
+  },
+  "seatSettings.quotaUnavailable": {
+    "defaultMessage": "Can't show your spending right now."
+  },
+  "seatSettings.quotaUnlimited": {
+    "defaultMessage": "Your seat has no spending cap."
+  },
+  "seatSettings.save": {
+    "defaultMessage": "Save key"
+  },
+  "seatSettings.saved": {
+    "defaultMessage": "Key updated."
+  },
+  "seatSettings.saving": {
+    "defaultMessage": "Checking..."
+  },
+  "seatSettings.title": {
+    "defaultMessage": "Your seat"
+  },
+  "seatSettings.unknownError": {
+    "defaultMessage": "Could not check the key: {detail}"
+  },
+  "seatSettings.unreachable": {
+    "defaultMessage": "Can't reach the gateway. Are you connected to the VPN?"
+  },
   "secureStorageNotice.defaultMessage": {
     "defaultMessage": "Schlüssel werden sicher im Schlüsselbund gespeichert"
   },
@@ -3881,18 +3965,6 @@
   "settings.dockIcon.title": {
     "defaultMessage": "Dock-Symbol"
   },
-  "settings.help.description": {
-    "defaultMessage": "Helfen Sie uns, goose zu verbessern, indem Sie Probleme melden oder neue Funktionen anfordern"
-  },
-  "settings.help.reportBug": {
-    "defaultMessage": "Fehler melden"
-  },
-  "settings.help.requestFeature": {
-    "defaultMessage": "Funktion anfordern"
-  },
-  "settings.help.title": {
-    "defaultMessage": "Hilfe & Feedback"
-  },
   "settings.language.description": {
     "defaultMessage": "Wählen Sie die Anzeigesprache für goose"
   },
@@ -4034,9 +4106,6 @@
   "settingsView.tabApp": {
     "defaultMessage": "App"
   },
-  "settingsView.tabAuth": {
-    "defaultMessage": "Authentifizierung"
-  },
   "settingsView.tabChat": {
     "defaultMessage": "Chat"
   },
@@ -4054,6 +4123,9 @@
   },
   "settingsView.tabPrompts": {
     "defaultMessage": "Prompts"
+  },
+  "settingsView.tabSeat": {
+    "defaultMessage": "My seat"
   },
   "settingsView.title": {
     "defaultMessage": "Einstellungen"
@@ -4358,9 +4430,6 @@
   "switchModelModal.typeModelName": {
     "defaultMessage": "Modellnamen hier eingeben"
   },
-  "switchModelModal.useOtherProvider": {
-    "defaultMessage": "Anderen Anbieter verwenden"
-  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "Möchten Sie anonyme Nutzungsdaten teilen, um goose zu verbessern? Wir erfassen niemals Ihre Unterhaltungen, Ihren Code oder Ihre persönlichen Daten."
   },
@@ -4399,9 +4468,6 @@
   },
   "telemetrySettings.updateError": {
     "defaultMessage": "Telemetrie-Einstellungen konnten nicht aktualisiert werden."
-  },
-  "themeSelector.aura": {
-    "defaultMessage": "Aura"
   },
   "themeSelector.dark": {
     "defaultMessage": "Dunkel"

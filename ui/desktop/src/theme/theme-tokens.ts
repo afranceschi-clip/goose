@@ -34,8 +34,8 @@ type ColorTokenKey = Exclude<McpUiStyleVariableKey, BaseTokenKey>;
 // ---------------------------------------------------------------------------
 const baseTokens: Pick<ThemeTokens, BaseTokenKey> = {
   // Typography — families
-  '--font-sans': "'Cash Sans', sans-serif",
-  '--font-mono': 'monospace',
+  '--font-sans': "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+  '--font-mono': 'ui-monospace, SFMono-Regular, Menlo, monospace',
 
   // Typography — weights
   '--font-weight-normal': '400',
@@ -94,47 +94,47 @@ type ColorTokens = Pick<ThemeTokens, ColorTokenKey>;
 const lightColorTokens: ColorTokens = {
   // Backgrounds
   '--color-background-primary': '#ffffff',
-  '--color-background-secondary': '#f4f6f7',
-  '--color-background-tertiary': '#e3e6ea',
-  '--color-background-inverse': '#000000',
+  '--color-background-secondary': '#f5f5f4',
+  '--color-background-tertiary': '#e7e5e4',
+  '--color-background-inverse': '#df3502',
   '--color-background-ghost': 'transparent',
   '--color-background-info': '#5c98f9',
-  '--color-background-danger': '#f94b4b',
+  '--color-background-danger': '#b91c1c',
   '--color-background-success': '#91cb80',
   '--color-background-warning': '#fbcd44',
-  '--color-background-disabled': '#e3e6ea',
+  '--color-background-disabled': '#e7e5e4',
 
   // Text
-  '--color-text-primary': '#3f434b',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#a7b0b9',
+  '--color-text-primary': '#1c1917',
+  '--color-text-secondary': '#57534e',
+  '--color-text-tertiary': '#78716c',
   '--color-text-inverse': '#ffffff',
-  '--color-text-ghost': '#878787',
+  '--color-text-ghost': '#57534e',
   '--color-text-info': '#5c98f9',
-  '--color-text-danger': '#f94b4b',
-  '--color-text-success': '#91cb80',
+  '--color-text-danger': '#b91c1c',
+  '--color-text-success': '#15803d',
   '--color-text-warning': '#fbcd44',
-  '--color-text-disabled': '#cbd1d6',
+  '--color-text-disabled': '#a8a29e',
 
   // Borders
-  '--color-border-primary': '#e3e6ea',
-  '--color-border-secondary': '#e3e6ea',
-  '--color-border-tertiary': '#cbd1d6',
-  '--color-border-inverse': '#000000',
+  '--color-border-primary': '#e9e6e2',
+  '--color-border-secondary': '#e9e6e2',
+  '--color-border-tertiary': '#d6d3d1',
+  '--color-border-inverse': '#df3502',
   '--color-border-ghost': 'transparent',
   '--color-border-info': '#5c98f9',
-  '--color-border-danger': '#f94b4b',
-  '--color-border-success': '#91cb80',
+  '--color-border-danger': '#b91c1c',
+  '--color-border-success': '#15803d',
   '--color-border-warning': '#fbcd44',
-  '--color-border-disabled': '#e3e6ea',
+  '--color-border-disabled': '#e9e6e2',
 
   // Rings
-  '--color-ring-primary': '#e3e6ea',
-  '--color-ring-secondary': '#cbd1d6',
+  '--color-ring-primary': '#e9e6e2',
+  '--color-ring-secondary': '#d6d3d1',
   '--color-ring-inverse': '#ffffff',
   '--color-ring-info': '#5c98f9',
-  '--color-ring-danger': '#f94b4b',
-  '--color-ring-success': '#91cb80',
+  '--color-ring-danger': '#b91c1c',
+  '--color-ring-success': '#15803d',
   '--color-ring-warning': '#fbcd44',
 
   // Shadows
@@ -149,47 +149,47 @@ const lightColorTokens: ColorTokens = {
 // ---------------------------------------------------------------------------
 const darkColorTokens: ColorTokens = {
   // Backgrounds
-  '--color-background-primary': '#22252a',
-  '--color-background-secondary': '#3f434b',
-  '--color-background-tertiary': '#474e57',
-  '--color-background-inverse': '#cbd1d6',
+  '--color-background-primary': '#1c1f26',
+  '--color-background-secondary': '#23272f',
+  '--color-background-tertiary': '#2e333d',
+  '--color-background-inverse': '#df3502',
   '--color-background-ghost': 'transparent',
   '--color-background-info': '#7cacff',
-  '--color-background-danger': '#ff6b6b',
+  '--color-background-danger': '#f87171',
   '--color-background-success': '#a3d795',
   '--color-background-warning': '#ffd966',
-  '--color-background-disabled': '#474e57',
+  '--color-background-disabled': '#2e333d',
 
   // Text
-  '--color-text-primary': '#ffffff',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#606c7a',
-  '--color-text-inverse': '#000000',
-  '--color-text-ghost': '#878787',
+  '--color-text-primary': '#f5f5f4',
+  '--color-text-secondary': '#a8a29e',
+  '--color-text-tertiary': '#8f8882',
+  '--color-text-inverse': '#ffffff',
+  '--color-text-ghost': '#a8a29e',
   '--color-text-info': '#7cacff',
-  '--color-text-danger': '#ff6b6b',
+  '--color-text-danger': '#f87171',
   '--color-text-success': '#a3d795',
   '--color-text-warning': '#ffd966',
-  '--color-text-disabled': '#525b68',
+  '--color-text-disabled': '#57534e',
 
   // Borders
-  '--color-border-primary': '#3f434b',
-  '--color-border-secondary': '#525b68',
-  '--color-border-tertiary': '#474e57',
-  '--color-border-inverse': '#ffffff',
+  '--color-border-primary': '#31363f',
+  '--color-border-secondary': '#3f4550',
+  '--color-border-tertiary': '#383d47',
+  '--color-border-inverse': '#df3502',
   '--color-border-ghost': 'transparent',
   '--color-border-info': '#7cacff',
-  '--color-border-danger': '#ff6b6b',
+  '--color-border-danger': '#f87171',
   '--color-border-success': '#a3d795',
   '--color-border-warning': '#ffd966',
-  '--color-border-disabled': '#3f434b',
+  '--color-border-disabled': '#31363f',
 
   // Rings
-  '--color-ring-primary': '#525b68',
-  '--color-ring-secondary': '#474e57',
+  '--color-ring-primary': '#3f4550',
+  '--color-ring-secondary': '#383d47',
   '--color-ring-inverse': '#000000',
   '--color-ring-info': '#7cacff',
-  '--color-ring-danger': '#ff6b6b',
+  '--color-ring-danger': '#f87171',
   '--color-ring-success': '#a3d795',
   '--color-ring-warning': '#ffd966',
 
@@ -260,8 +260,10 @@ const auraColorTokens: ColorTokens = {
 
 // Aura is monospace-first — override the shared sans family.
 const auraFontTokens: Partial<Pick<ThemeTokens, BaseTokenKey>> = {
-  '--font-sans': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
-  '--font-mono': 'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-sans':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
+  '--font-mono':
+    'ui-monospace, "SFMono-Regular", "Menlo", "Cascadia Mono", "Segoe UI Mono", monospace',
 };
 
 // ---------------------------------------------------------------------------
@@ -295,37 +297,8 @@ export const themes: Record<ThemeId, ThemeDefinition> = {
 // Helpers
 // ---------------------------------------------------------------------------
 
-// @font-face rules passed to MCP apps so sandboxed iframes can load host fonts.
-const HOST_FONT_CSS = `
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Light.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Light.woff) format('woff');
-  font-weight: 300;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Regular.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Regular.woff) format('woff');
-  font-weight: 400;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Medium.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Medium.woff) format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'Cash Sans';
-  src: url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff2/CashSans-Bold.woff2) format('woff2'),
-       url(https://cash-f.squarecdn.com/static/fonts/cashsans/woff/CashSans-Bold.woff) format('woff');
-  font-weight: 700;
-  font-style: normal;
-}
-`.trim();
+// ClipNote uses system fonts, so MCP apps get no @font-face rules from the host.
+const HOST_FONT_CSS = '';
 
 /**
  * Build the McpUiHostStyles object for MCP apps.

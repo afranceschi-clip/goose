@@ -63,6 +63,8 @@ import type {
   ExportSessionResponse_unstable,
   ExportSourceRequest_unstable,
   ExportSourceResponse_unstable,
+  GatewayQuotaRequest_unstable,
+  GatewayQuotaResponse_unstable,
   GetConfigExtensionsRequest_unstable,
   GetConfigExtensionsResponse_unstable,
   GetPromptRequest_unstable,
@@ -215,6 +217,7 @@ import {
   zEncodeRecipeResponse_unstable,
   zExportSessionResponse_unstable,
   zExportSourceResponse_unstable,
+  zGatewayQuotaResponse_unstable,
   zGetConfigExtensionsResponse_unstable,
   zGetPromptResponse_unstable,
   zGetSessionExtensionsResponse_unstable,
@@ -666,6 +669,18 @@ export class GooseExtClient {
     return zProviderReadinessCheckResponse_unstable.parse(
       raw,
     ) as ProviderReadinessCheckResponse_unstable;
+  }
+
+  async gatewayQuota_unstable(
+    params: GatewayQuotaRequest_unstable,
+  ): Promise<GatewayQuotaResponse_unstable> {
+    const raw = await this.conn.request(
+      "_goose/unstable/gateway/quota",
+      params,
+    );
+    return zGatewayQuotaResponse_unstable.parse(
+      raw,
+    ) as GatewayQuotaResponse_unstable;
   }
 
   async providersConfigRead_unstable(

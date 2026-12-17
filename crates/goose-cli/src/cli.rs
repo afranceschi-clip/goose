@@ -76,7 +76,7 @@ impl From<ServePlatform> for GoosePlatform {
 }
 
 #[derive(Parser)]
-#[command(name = "goose", author, version, display_name = "", about, long_about = None)]
+#[command(name = "clipnote", author, version, display_name = "", about, long_about = None)]
 pub struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -90,7 +90,7 @@ pub struct Identifier {
         long,
         value_name = "NAME",
         help = "Name for the chat session (e.g., 'project-x')",
-        long_help = "Specify a session by name. With goose session or goose run, names the new session, or picks the session to resume when used with --resume."
+        long_help = "Specify a session by name. With clipnote session or clipnote run, names the new session, or picks the session to resume when used with --resume."
     )]
     pub name: Option<String>,
 
@@ -99,7 +99,7 @@ pub struct Identifier {
         alias = "id",
         value_name = "SESSION_ID",
         help = "Session ID (e.g., '20250921_143022')",
-        long_help = "Specify a session by ID. With goose session or goose run, must be used with --resume."
+        long_help = "Specify a session by ID. With clipnote session or clipnote run, must be used with --resume."
     )]
     pub session_id: Option<String>,
 
@@ -143,7 +143,7 @@ pub struct SessionOptions {
         long = "container",
         value_name = "CONTAINER_ID",
         help = "Docker container ID to run extensions inside",
-        long_help = "Run extensions (stdio and built-in) inside the specified container. The extension must exist in the container. For built-in extensions, goose must be installed inside the container."
+        long_help = "Run extensions (stdio and built-in) inside the specified container. The extension must exist in the container. For built-in extensions, ClipNote must be installed inside the container."
     )]
     pub container: Option<String>,
 }
@@ -206,7 +206,7 @@ pub struct ExtensionOptions {
         long = "with-builtin",
         value_name = "NAME",
         help = "Add builtin extensions by name (e.g., 'developer' or multiple: 'developer,github')",
-        long_help = "Add one or more builtin extensions that are bundled with goose by specifying their names, comma-separated",
+        long_help = "Add one or more builtin extensions that are bundled with ClipNote by specifying their names, comma-separated",
         value_delimiter = ','
     )]
     pub builtins: Vec<String>,
@@ -237,8 +237,8 @@ pub struct InputOptions {
         short = 't',
         long = "text",
         value_name = "TEXT",
-        help = "Input text to provide to goose directly",
-        long_help = "Input text containing commands for goose. Use this in lieu of the instructions argument.",
+        help = "Input text to provide to ClipNote directly",
+        long_help = "Input text containing commands for ClipNote. Use this in lieu of the instructions argument.",
         conflicts_with = "instructions",
         conflicts_with = "recipe"
     )]
@@ -581,7 +581,7 @@ enum SessionCommand {
     #[command(about = "Import a session from JSON or a Claude Code / Codex / Pi .jsonl")]
     Import {
         #[arg(
-            help = "Path to a goose session export, or a Claude Code, Codex, or Pi .jsonl transcript"
+            help = "Path to a clipnote session export, or a Claude Code, Codex, or Pi .jsonl transcript"
         )]
         input: String,
     },
@@ -748,7 +748,7 @@ enum PluginCommand {
 #[derive(Subcommand)]
 enum SkillsCommand {
     /// List all skills available to the goose agent
-    #[command(about = "List all skills available to the goose agent")]
+    #[command(about = "List all skills available to the ClipNote agent")]
     List,
 }
 
@@ -781,7 +781,7 @@ enum RecipeCommand {
     },
 
     /// Open a recipe in Goose Desktop
-    #[command(about = "Open a recipe in Goose Desktop")]
+    #[command(about = "Open a recipe in ClipNote Desktop")]
     Open {
         /// Recipe name to get recipe file to open
         #[arg(help = "recipe name or full path to the recipe file")]
@@ -821,11 +821,11 @@ enum RecipeCommand {
 #[derive(Subcommand)]
 enum Command {
     /// Configure goose settings
-    #[command(about = "Configure goose settings")]
+    #[command(about = "Configure ClipNote settings")]
     Configure {},
 
     /// Display goose configuration information
-    #[command(about = "Display goose information")]
+    #[command(about = "Display ClipNote information")]
     Info {
         /// Show verbose information including current configuration
         #[arg(short, long, help = "Show verbose information including config.yaml")]
@@ -834,26 +834,26 @@ enum Command {
         check: bool,
     },
 
-    #[command(about = "Check that your Goose setup is working")]
+    #[command(about = "Check that your ClipNote setup is working")]
     Doctor {},
 
     /// Manage system prompts and behaviors
     #[cfg(feature = "bundled-mcp")]
-    #[command(about = "Run one of the mcp servers bundled with goose")]
+    #[command(about = "Run one of the mcp servers bundled with ClipNote")]
     Mcp {
         #[arg(value_parser = clap::value_parser!(McpCommand))]
         server: McpCommand,
     },
 
     /// Run goose as an ACP (Agent Client Protocol) agent
-    #[command(about = "Run goose as an ACP agent server on stdio")]
+    #[command(about = "Run ClipNote as an ACP agent server on stdio")]
     Acp {
         /// Add builtin extensions by name
         #[arg(
             long = "with-builtin",
             value_name = "NAME",
             help = "Add builtin extensions by name (e.g., 'developer' or multiple: 'developer,github')",
-            long_help = "Add one or more builtin extensions that are bundled with goose by specifying their names, comma-separated",
+            long_help = "Add one or more builtin extensions that are bundled with ClipNote by specifying their names, comma-separated",
             value_delimiter = ','
         )]
         builtins: Vec<String>,
@@ -896,7 +896,7 @@ enum Command {
             long = "with-builtin",
             value_name = "NAME",
             help = "Add builtin extensions by name (e.g., 'developer' or multiple: 'developer,github')",
-            long_help = "Add one or more builtin extensions that are bundled with goose by specifying their names, comma-separated",
+            long_help = "Add one or more builtin extensions that are bundled with ClipNote by specifying their names, comma-separated",
             value_delimiter = ',',
             action = clap::ArgAction::Append
         )]
@@ -923,7 +923,7 @@ enum Command {
         #[cfg(feature = "roaming")]
         #[arg(
             long,
-            help = "Also expose this server over goose roam (p2p) so paired devices can connect remotely"
+            help = "Also expose this server over clipnote roam (p2p) so paired devices can connect remotely"
         )]
         roam: bool,
     },
@@ -1060,32 +1060,32 @@ enum Command {
 
     /// Update the goose CLI version
     #[cfg(feature = "update")]
-    #[command(about = "Update the goose CLI version")]
+    #[command(about = "Not available in ClipNote yet", hide = true)]
     Update {
         /// Update to canary version
         #[arg(
             short,
             long,
             help = "Update to canary version",
-            long_help = "Update to the latest canary version of the goose CLI, otherwise updates to the latest stable version."
+            long_help = "Update to the latest canary version of the ClipNote CLI, otherwise updates to the latest stable version."
         )]
         canary: bool,
 
         /// Enforce to re-configure goose during update
-        #[arg(short, long, help = "Enforce to re-configure goose during update")]
+        #[arg(short, long, help = "Enforce to re-configure ClipNote during update")]
         reconfigure: bool,
     },
 
     /// Terminal-integrated session (one session per terminal)
     #[command(
-        about = "Terminal-integrated goose session",
-        long_about = "Runs a goose session tied to your terminal window.\n\
+        about = "Terminal-integrated clipnote session",
+        long_about = "Runs a clipnote session tied to your terminal window.\n\
                       Each terminal maintains its own persistent session that resumes automatically.\n\n\
                       Setup:\n  \
-                        eval \"$(goose term init zsh)\"  # zsh/bash\n  \
-                        let init = ($nu.cache-dir | path join \"goose-term-init.nu\"); ^goose term init nu | save --force $init; source $init\n\n\
+                        eval \"$(clipnote term init zsh)\"  # zsh/bash\n  \
+                        let init = ($nu.cache-dir | path join \"goose-term-init.nu\"); ^clipnote term init nu | save --force $init; source $init\n\n\
                       Usage:\n  \
-                        goose term run \"list files in this directory\"\n  \
+                        clipnote term run \"list files in this directory\"\n  \
                         @goose \"create a python script\"  # using alias\n  \
                         @g \"quick question\"  # short alias"
     )]
@@ -1110,7 +1110,11 @@ enum Command {
         #[arg(value_enum)]
         shell: CompletionShell,
 
-        #[arg(long, default_value = "goose", help = "Provide a custom binary name")]
+        #[arg(
+            long,
+            default_value = "clipnote",
+            help = "Provide a custom binary name"
+        )]
         bin_name: String,
     },
 
@@ -1126,7 +1130,7 @@ enum Command {
 
     #[command(
         name = "mcp-probe",
-        about = "Start a Goose MCP session without an LLM and inspect a stdio MCP server",
+        about = "Start a ClipNote MCP session without an LLM and inspect a stdio MCP server",
         hide = true
     )]
     McpProbe {
@@ -1203,15 +1207,15 @@ enum TermCommand {
         long_about = "Prints shell configuration to set up terminal-integrated sessions.\n\
                       Each terminal gets a persistent goose session that automatically resumes.\n\n\
                       Setup:\n  \
-                        echo 'eval \"$(goose term init zsh)\"' >> ~/.zshrc\n  \
+                        echo 'eval \"$(clipnote term init zsh)\"' >> ~/.zshrc\n  \
                         source ~/.zshrc\n\n\
                         Nushell:\n  \
                         let init = ($nu.cache-dir | path join \"goose-term-init.nu\")\n  \
                         ^goose term init nu | save --force $init\n  \
                         source $init\n\n\
                       With --default (anything typed that isn't a command goes to goose):\n  \
-                        echo 'eval \"$(goose term init zsh --default)\"' >> ~/.zshrc\n  \
-                        ^goose term init nu --default | save --force $init"
+                        echo 'eval \"$(clipnote term init zsh --default)\"' >> ~/.zshrc\n  \
+                        ^clipnote term init nu --default | save --force $init"
     )]
     Init {
         /// Shell type (bash, zsh, fish, nu, powershell)
@@ -1224,8 +1228,8 @@ enum TermCommand {
         /// Make goose the default handler for unknown commands
         #[arg(
             long = "default",
-            help = "Make goose the default handler for unknown commands",
-            long_help = "When enabled, anything you type that isn't a valid command will be sent to goose. Supported for zsh, bash, and nu."
+            help = "Make ClipNote the default handler for unknown commands",
+            long_help = "When enabled, anything you type that isn't a valid command will be sent to ClipNote. Supported for zsh, bash, and nu."
         )]
         default: bool,
 
@@ -1233,7 +1237,7 @@ enum TermCommand {
         #[arg(
             long = "dangerous-include-history",
             help = "Record recent shell commands as context for @goose",
-            long_help = "When enabled, goose records recent shell commands and includes them as \
+            long_help = "When enabled, ClipNote records recent shell commands and includes them as \
                          context when you ask @goose a question.\n\n\
                          WARNING: command lines can contain credentials and other sensitive data, \
                          which will be sent to the configured model provider."
@@ -1601,7 +1605,7 @@ fn spawn_roam_share(
                     if !standing_by {
                         standing_by = true;
                         eprintln!(
-                            "another goose process owns the roaming endpoint; standing by to take over if it exits"
+                            "another ClipNote process owns the roaming endpoint; standing by to take over if it exits"
                         );
                     }
                 }
@@ -1744,7 +1748,7 @@ async fn handle_serve_command(args: ServeCommandArgs) -> Result<()> {
     let require_token = env_secret.is_some();
     if !require_token && !dangerously_unauthenticated {
         anyhow::bail!(
-            "{GOOSE_SERVER_SECRET_KEY_ENV} must be set to start `goose serve`; pass --dangerously-unauthenticated to run without ACP authentication"
+            "{GOOSE_SERVER_SECRET_KEY_ENV} must be set to start `clipnote serve`; pass --dangerously-unauthenticated to run without ACP authentication"
         );
     }
     if dangerously_unauthenticated && !require_token {
@@ -2117,7 +2121,7 @@ fn parse_run_input(
         (Some(file), _, _) => {
             let contents = std::fs::read_to_string(file).unwrap_or_else(|err| {
                 eprintln!(
-                    "Instruction file not found — did you mean to use goose run --text?\n{}",
+                    "Instruction file not found — did you mean to use clipnote run --text?\n{}",
                     err
                 );
                 std::process::exit(1);
@@ -2665,7 +2669,7 @@ async fn handle_local_models_command(command: LocalModelsCommand) -> Result<()> 
                         format_size(variant.size_bytes)
                     );
                     println!(
-                        "    Download: goose local-models download '{}'",
+                        "    Download: clipnote local-models download '{}'",
                         variant.download_id
                     );
                 } else {
@@ -2696,7 +2700,7 @@ async fn handle_local_models_command(command: LocalModelsCommand) -> Result<()> 
                     );
                     if variant.supported {
                         println!(
-                            "    Download: goose local-models download '{}'",
+                            "    Download: clipnote local-models download '{}'",
                             variant.download_id
                         );
                     }
@@ -2921,12 +2925,10 @@ pub async fn cli() -> anyhow::Result<()> {
         #[cfg(feature = "scheduler")]
         Some(Command::Schedule { command }) => handle_schedule_command(command).await,
         #[cfg(feature = "update")]
-        Some(Command::Update {
-            canary,
-            reconfigure,
-        }) => {
-            crate::commands::update::update(canary, reconfigure).await?;
-            Ok(())
+        Some(Command::Update { .. }) => {
+            anyhow::bail!(
+                "ClipNote has no automatic updates yet. Install the new version manually."
+            )
         }
         Some(Command::Recipe { command }) => handle_recipe_subcommand(command),
         Some(Command::Skills { command }) => handle_skills_subcommand(command).await,

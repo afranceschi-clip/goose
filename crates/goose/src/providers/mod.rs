@@ -48,6 +48,7 @@ pub mod google_def;
 pub mod http_status {
     pub use oi_kit_providers::http_status::*;
 }
+pub mod ai_gateway;
 pub mod huggingface;
 pub mod huggingface_auth;
 mod init;

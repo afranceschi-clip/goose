@@ -16,15 +16,13 @@ impl Paths {
                 DirType::AgentsHome => base.join(".agents"),
             }
         } else {
-            // NOTE: "Block" is kept here for backwards compatibility with existing
-            // user config/data directories (e.g. ~/Library/Application Support/Block/goose/).
-            // Changing this would orphan existing installations.
+            // ClipNote keeps its own directory so it never reads or overwrites goose's.
             let strategy = choose_app_strategy(AppStrategyArgs {
                 top_level_domain: "Block".to_string(),
                 author: "Block".to_string(),
-                app_name: "goose".to_string(),
+                app_name: "clipnote".to_string(),
             })
-            .expect("goose requires a home dir");
+            .expect("clipnote requires a home dir");
 
             match dir_type {
                 DirType::Config => strategy.config_dir(),

@@ -2,7 +2,6 @@ import { ScrollArea } from '../ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { View, ViewOptions } from '../../utils/navigationUtils';
 import ModelsSection from './models/ModelsSection';
-import ExternalBackendSection from './app/ExternalBackendSection';
 import AgentLoopSettings from './AgentLoopSettings';
 import AppSettingsSection from './app/AppSettingsSection';
 import ConfigSettings from './config/ConfigSettings';
@@ -21,11 +20,10 @@ import {
 import { useState, useEffect, useRef } from 'react';
 import ChatSettingsSection from './chat/ChatSettingsSection';
 import KeyboardShortcutsSection from './keyboard/KeyboardShortcutsSection';
-import AuthSettingsSection from './auth/AuthSettingsSection';
+import SeatSettingsSection from './seat/SeatSettingsSection';
 import LocalInferenceSection from './localInference/LocalInferenceSection';
 import { CONFIGURATION_ENABLED } from '../../updates';
 import { trackSettingsTabViewed } from '../../utils/analytics';
-import { useFeatures } from '../../contexts/FeaturesContext';
 import { defineMessages, useIntl } from '../../i18n';
 import BackButton from '../ui/BackButton';
 import { useNavigationContext } from '../Layout/NavigationContext';
@@ -59,9 +57,9 @@ const i18n = defineMessages({
     id: 'settingsView.tabKeyboard',
     defaultMessage: 'Keyboard',
   },
-  tabAuth: {
-    id: 'settingsView.tabAuth',
-    defaultMessage: 'Auth',
+  tabSeat: {
+    id: 'settingsView.tabSeat',
+    defaultMessage: 'My seat',
   },
   tabApp: {
     id: 'settingsView.tabApp',
@@ -89,7 +87,8 @@ export default function SettingsView({
 }) {
   const [activeTab, setActiveTab] = useState('models');
   const hasTrackedInitialTab = useRef(false);
-  const { localInference } = useFeatures();
+  // ClipNote only talks to the AI Gateway: local models are never offered.
+  const localInference = false;
   const { navWidth } = useNavigationContext();
   const intl = useIntl();
 
@@ -100,7 +99,7 @@ export default function SettingsView({
     sharing: intl.formatMessage(i18n.tabAgent),
     prompts: intl.formatMessage(i18n.tabPrompts),
     keyboard: intl.formatMessage(i18n.tabKeyboard),
-    auth: intl.formatMessage(i18n.tabAuth),
+    auth: intl.formatMessage(i18n.tabSeat),
     app: intl.formatMessage(i18n.tabApp),
   }[activeTab];
 
@@ -242,13 +241,9 @@ export default function SettingsView({
                 data-testid="settings-auth-tab"
               >
                 <KeyRound className="h-5 w-5 text-text-secondary" />
-                {intl.formatMessage(i18n.tabAuth)}
+                {intl.formatMessage(i18n.tabSeat)}
               </TabsTrigger>
-              <TabsTrigger
-                value="app"
-                className={settingsTabClass}
-                data-testid="settings-app-tab"
-              >
+              <TabsTrigger value="app" className={settingsTabClass} data-testid="settings-app-tab">
                 <Monitor className="h-5 w-5 text-text-secondary" />
                 {intl.formatMessage(i18n.tabApp)}
               </TabsTrigger>
@@ -294,7 +289,6 @@ export default function SettingsView({
               >
                 <div className="space-y-4 pb-8">
                   <AgentLoopSettings />
-                  <ExternalBackendSection />
                 </div>
               </TabsContent>
 
@@ -316,7 +310,7 @@ export default function SettingsView({
                 value="auth"
                 className="mt-0 focus-visible:outline-none focus-visible:ring-0"
               >
-                <AuthSettingsSection />
+                <SeatSettingsSection />
               </TabsContent>
 
               <TabsContent

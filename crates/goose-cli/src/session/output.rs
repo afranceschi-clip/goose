@@ -256,7 +256,7 @@ pub fn show_extension_failures(failures: &[ExtensionFailure]) {
         eprintln!(
             "{}",
             style(format!(
-                "    Hint: ask goose to help debug the '{}' extension",
+                "    Hint: ask ClipNote to help debug the '{}' extension",
                 failure.label
             ))
             .dim()
@@ -1541,11 +1541,11 @@ pub fn display_session_info(
         .map(|p| p.display().to_string())
         .unwrap_or_else(|| "unknown".to_string());
 
-    // ASCII art goose with session info on the right
+    // Note icon with session info on the right
     println!();
     println!(
         "  {}  {} {} {} {} {}",
-        style("  __( O)>").white(),
+        style(" ╭────╮").color256(166),
         style("●").green(),
         style(status).dim(),
         style("·").dim(),
@@ -1556,7 +1556,7 @@ pub fn display_session_info(
     if let Some(id) = session_id {
         println!(
             "  {}  {} {} {}",
-            style(r" \____)").white(),
+            style(" │ ▬▬ │").color256(166),
             style(" ").dim(),
             style(id).dim(),
             style(format!("· {}", cwd_display)).dim(),
@@ -1564,15 +1564,15 @@ pub fn display_session_info(
     } else {
         println!(
             "  {}  {} {}",
-            style(r" \____)").white(),
+            style(" │ ▬▬ │").color256(166),
             style(" ").dim(),
             style(format!("  {}", cwd_display)).dim(),
         );
     }
     println!(
         "  {}  {}",
-        style("   L L").white(),
-        style("   goose is ready").white()
+        style(" ╰────╯").color256(166),
+        style("   ClipNote is ready").white()
     );
 }
 
@@ -1587,7 +1587,7 @@ fn set_terminal_title() {
     // Sanitize: strip control characters (ESC, BEL, etc.) to prevent terminal escape injection
     let sanitized: String = dir_name.chars().filter(|c| !c.is_control()).collect();
     // OSC 0 sets the terminal window/tab title
-    print!("\x1b]0;🪿 {}\x07", sanitized);
+    print!("\x1b]0;📝 {}\x07", sanitized);
     let _ = std::io::stdout().flush();
 }
 

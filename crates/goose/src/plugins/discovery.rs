@@ -228,14 +228,14 @@ fn user_settings_path() -> Option<PathBuf> {
         return Some(
             path_root
                 .join(".config")
-                .join("goose")
+                .join("clipnote")
                 .join("settings.json"),
         );
     }
     Some(
         dirs::home_dir()?
             .join(".config")
-            .join("goose")
+            .join("clipnote")
             .join("settings.json"),
     )
 }

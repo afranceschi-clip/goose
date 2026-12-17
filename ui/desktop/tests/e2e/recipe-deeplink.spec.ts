@@ -326,7 +326,7 @@ test('opens a parameterized link in the focused chat while its existing run cont
         win.webContents.getURL().includes('resumeSessionId=original')
       )!;
       target.focus();
-      const link = 'goose://recipe?config=warm&topic=prefilled&scheduledJob=daily-recipe';
+      const link = 'clipnote://recipe?config=warm&topic=prefilled&scheduledJob=daily-recipe';
       if (process.platform === 'darwin') app.emit('open-url', {}, link);
       else app.emit('second-instance', {}, [link]);
     });
@@ -382,7 +382,7 @@ test('opens a blank chat in the same window when recipe parameters are cancelled
     await expect(page.getByText('Original run finished')).toBeVisible();
 
     await electron.evaluate(({ app }) => {
-      const link = 'goose://recipe?config=cancelled';
+      const link = 'clipnote://recipe?config=cancelled';
       if (process.platform === 'darwin') app.emit('open-url', {}, link);
       else app.emit('second-instance', {}, [link]);
     });
@@ -407,7 +407,7 @@ test('opens a blank chat in the same window when recipe parameters are cancelled
 test('preserves cold launch metadata and keeps later parameterless links empty', async ({}, testInfo) => {
   const { electron, peer, close } = await launchDesktop(
     testInfo,
-    'goose://recipe?config=cold&topic=startup&scheduledJob=cold-job'
+    'clipnote://recipe?config=cold&topic=startup&scheduledJob=cold-job'
   );
   try {
     const page = await electron.firstWindow();
@@ -423,8 +423,8 @@ test('preserves cold launch metadata and keeps later parameterless links empty',
       const window = BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0];
       window.webContents.once('did-start-navigation', () => {
         for (const link of [
-          'goose://recipe?config=queued&topic=queued-value',
-          'goose://recipe?config=parameterless',
+          'clipnote://recipe?config=queued&topic=queued-value',
+          'clipnote://recipe?config=parameterless',
         ]) {
           if (process.platform === 'darwin') app.emit('open-url', {}, link);
           else app.emit('second-instance', {}, [link]);

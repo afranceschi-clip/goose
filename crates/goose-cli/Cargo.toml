@@ -16,6 +16,10 @@ name = "goose"
 path = "src/main.rs"
 
 [[bin]]
+name = "clipnote"
+path = "src/main.rs"
+
+[[bin]]
 name = "generate_manpages"
 path = "src/bin/generate_manpages.rs"
 
@@ -109,7 +113,6 @@ default = [
     "otel",
     "rustls-tls",
     "live-voice",
-    "system-keyring",
     "update",
     "bundled-mcp",
     "scheduler",

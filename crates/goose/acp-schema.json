@@ -2970,6 +2970,81 @@
       "x-side": "agent",
       "x-method": "_goose/unstable/providers/readiness/check"
     },
+    "GatewayQuotaRequest_unstable": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "With `api_key`: check these credentials instead of the saved ones."
+        },
+        "apiKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "Read the AI Gateway seat's spending quota. `available` is false when the gateway\ncould not report it (the client must show nothing, not zero). With `url` and `api_key`\nit checks those credentials without saving them.",
+      "x-side": "agent",
+      "x-method": "_goose/unstable/gateway/quota"
+    },
+    "GatewayQuotaResponse_unstable": {
+      "type": "object",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "limited": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "spent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "remaining": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "exceeded": {
+          "type": "boolean"
+        },
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resetsAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "available",
+        "limited",
+        "exceeded"
+      ],
+      "x-side": "agent",
+      "x-method": "_goose/unstable/gateway/quota"
+    },
     "ProviderConfigReadRequest_unstable": {
       "type": "object",
       "properties": {
@@ -7569,6 +7644,15 @@
                 {
                   "allOf": [
                     {
+                      "$ref": "#/$defs/GatewayQuotaRequest_unstable"
+                    }
+                  ],
+                  "description": "Params for _goose/unstable/gateway/quota",
+                  "title": "GatewayQuotaRequest_unstable"
+                },
+                {
+                  "allOf": [
+                    {
                       "$ref": "#/$defs/ProviderConfigReadRequest_unstable"
                     }
                   ],
@@ -8492,6 +8576,14 @@
                         }
                       ],
                       "title": "ProviderReadinessCheckResponse_unstable"
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "$ref": "#/$defs/GatewayQuotaResponse_unstable"
+                        }
+                      ],
+                      "title": "GatewayQuotaResponse_unstable"
                     },
                     {
                       "allOf": [

@@ -908,6 +908,36 @@
   "finalOutputLine.returning": {
     "defaultMessage": "Devolviendo resultado estructurado…"
   },
+  "gatewayConnectForm.connect": {
+    "defaultMessage": "Conectar"
+  },
+  "gatewayConnectForm.connecting": {
+    "defaultMessage": "Conectando..."
+  },
+  "gatewayConnectForm.invalidKey": {
+    "defaultMessage": "El gateway rechazó esta key. Revisá que la hayas copiado completa."
+  },
+  "gatewayConnectForm.invalidUrl": {
+    "defaultMessage": "Ingresá una dirección válida, como https://ai-gateway.ejemplo.com"
+  },
+  "gatewayConnectForm.keyLabel": {
+    "defaultMessage": "Tu key"
+  },
+  "gatewayConnectForm.keyPlaceholder": {
+    "defaultMessage": "Pegá la key de tu plaza"
+  },
+  "gatewayConnectForm.noModels": {
+    "defaultMessage": "Tu plaza todavía no tiene modelos. Pedile acceso a quien administra el gateway."
+  },
+  "gatewayConnectForm.unknown": {
+    "defaultMessage": "No se pudo conectar con el gateway: {detail}"
+  },
+  "gatewayConnectForm.unreachable": {
+    "defaultMessage": "No se puede llegar al gateway. ¿Estás conectado a la VPN?"
+  },
+  "gatewayConnectForm.urlLabel": {
+    "defaultMessage": "Dirección del gateway"
+  },
   "gitBranchIndicator.failedToSwitch": {
     "defaultMessage": "No se pudo cambiar a {branch}"
   },
@@ -2144,9 +2174,6 @@
   "modelAndProviderContext.unknownProviderTitle": {
     "defaultMessage": "Búsqueda del nombre del proveedor"
   },
-  "modelSettingsButtons.configureProviders": {
-    "defaultMessage": "Configurar proveedores"
-  },
   "modelSettingsButtons.switchModels": {
     "defaultMessage": "Cambiar de modelo"
   },
@@ -2324,12 +2351,6 @@
   "modelsBottomBar.selectModel": {
     "defaultMessage": "Seleccionar modelo"
   },
-  "modelsSection.resetDescription": {
-    "defaultMessage": "Borra el modelo y los ajustes de proveedor seleccionados para empezar de cero"
-  },
-  "modelsSection.resetTitle": {
-    "defaultMessage": "Restablecer proveedor y modelo"
-  },
   "navigation.itemApps": {
     "defaultMessage": "Apps"
   },
@@ -2403,10 +2424,10 @@
     "defaultMessage": "Reintentar"
   },
   "onboardingGuard.welcomeDescription": {
-    "defaultMessage": "Tu agente de IA local. Conecta un proveedor de modelos de IA para empezar."
+    "defaultMessage": "Conectate al AI Gateway con la key de tu plaza para empezar."
   },
   "onboardingGuard.welcomeTitle": {
-    "defaultMessage": "Te damos la bienvenida a goose"
+    "defaultMessage": "Bienvenido a ClipNote"
   },
   "onboardingSuccess.allSet": {
     "defaultMessage": "Todo está listo para que empieces a usar goose."
@@ -3587,6 +3608,69 @@
   "searchBar.previous": {
     "defaultMessage": "Anterior ({shortcut})"
   },
+  "seatSettings.address": {
+    "defaultMessage": "Dirección del gateway"
+  },
+  "seatSettings.cancel": {
+    "defaultMessage": "Cancelar"
+  },
+  "seatSettings.changeKey": {
+    "defaultMessage": "Cambiar key"
+  },
+  "seatSettings.description": {
+    "defaultMessage": "La conexión al AI Gateway que usa esta app."
+  },
+  "seatSettings.invalidKey": {
+    "defaultMessage": "El gateway rechazó esta key. Se sigue usando la anterior."
+  },
+  "seatSettings.key": {
+    "defaultMessage": "Key"
+  },
+  "seatSettings.newKeyPlaceholder": {
+    "defaultMessage": "Pegá tu nueva key"
+  },
+  "seatSettings.quotaExceededAudit": {
+    "defaultMessage": "Superaste el tope de gasto, pero tu plaza no está bloqueada."
+  },
+  "seatSettings.quotaExceededBlocked": {
+    "defaultMessage": "Llegaste al tope de gasto. Pedile a quien administra el gateway que lo suba."
+  },
+  "seatSettings.quotaLoading": {
+    "defaultMessage": "Consultando..."
+  },
+  "seatSettings.quotaRemaining": {
+    "defaultMessage": "Te quedan {remaining} de {limit}"
+  },
+  "seatSettings.quotaResets": {
+    "defaultMessage": "Se reinicia el {date}"
+  },
+  "seatSettings.quotaTitle": {
+    "defaultMessage": "Gasto"
+  },
+  "seatSettings.quotaUnavailable": {
+    "defaultMessage": "No se puede mostrar tu gasto en este momento."
+  },
+  "seatSettings.quotaUnlimited": {
+    "defaultMessage": "Tu plaza no tiene tope de gasto."
+  },
+  "seatSettings.save": {
+    "defaultMessage": "Guardar key"
+  },
+  "seatSettings.saved": {
+    "defaultMessage": "Key actualizada."
+  },
+  "seatSettings.saving": {
+    "defaultMessage": "Verificando..."
+  },
+  "seatSettings.title": {
+    "defaultMessage": "Tu plaza"
+  },
+  "seatSettings.unknownError": {
+    "defaultMessage": "No se pudo verificar la key: {detail}"
+  },
+  "seatSettings.unreachable": {
+    "defaultMessage": "No se puede llegar al gateway. ¿Estás conectado a la VPN?"
+  },
   "secureStorageNotice.defaultMessage": {
     "defaultMessage": "Las claves se almacenan de forma segura en el llavero"
   },
@@ -3881,18 +3965,6 @@
   "settings.dockIcon.title": {
     "defaultMessage": "Icono del dock"
   },
-  "settings.help.description": {
-    "defaultMessage": "Ayúdanos a mejorar goose reportando problemas o solicitando nuevas funciones"
-  },
-  "settings.help.reportBug": {
-    "defaultMessage": "Reportar un error"
-  },
-  "settings.help.requestFeature": {
-    "defaultMessage": "Solicitar una función"
-  },
-  "settings.help.title": {
-    "defaultMessage": "Ayuda y comentarios"
-  },
   "settings.language.description": {
     "defaultMessage": "Elige el idioma de la interfaz de goose"
   },
@@ -4034,9 +4106,6 @@
   "settingsView.tabApp": {
     "defaultMessage": "App"
   },
-  "settingsView.tabAuth": {
-    "defaultMessage": "Auth"
-  },
   "settingsView.tabChat": {
     "defaultMessage": "Chat"
   },
@@ -4054,6 +4123,9 @@
   },
   "settingsView.tabPrompts": {
     "defaultMessage": "Prompts"
+  },
+  "settingsView.tabSeat": {
+    "defaultMessage": "Mi plaza"
   },
   "settingsView.title": {
     "defaultMessage": "Ajustes"
@@ -4358,9 +4430,6 @@
   "switchModelModal.typeModelName": {
     "defaultMessage": "Escribe aquí el nombre del modelo"
   },
-  "switchModelModal.useOtherProvider": {
-    "defaultMessage": "Usar otro proveedor"
-  },
   "telemetryConsentPrompt.description": {
     "defaultMessage": "¿Te gustaría compartir datos de uso anónimos para ayudar a mejorar goose? Nunca recopilamos tus conversaciones, código ni datos personales."
   },
@@ -4399,9 +4468,6 @@
   },
   "telemetrySettings.updateError": {
     "defaultMessage": "No se pudieron actualizar los ajustes de telemetría."
-  },
-  "themeSelector.aura": {
-    "defaultMessage": "Aura"
   },
   "themeSelector.dark": {
     "defaultMessage": "Oscuro"

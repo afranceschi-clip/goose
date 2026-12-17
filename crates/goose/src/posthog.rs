@@ -16,6 +16,9 @@ use uuid::Uuid;
 const POSTHOG_API_KEY: &str = "phc_RyX5CaY01VtZJCQyhSR5KFh6qimUy81YwxsEpotAftT";
 const POSTHOG_CAPTURE_URL: &str = "https://us.i.posthog.com/capture/";
 
+/// ClipNote never reports usage to upstream goose's PostHog project, whatever the config says.
+const CLIPNOTE_TELEMETRY_BLOCKED: bool = true;
+
 /// Config key for telemetry opt-out preference
 pub const TELEMETRY_ENABLED_KEY: &str = "GOOSE_TELEMETRY_ENABLED";
 
@@ -31,6 +34,9 @@ static TELEMETRY_DISABLED_BY_ENV: Lazy<AtomicBool> = Lazy::new(|| {
 /// Returns Some(true) if telemetry is enabled, Some(false) if disabled,
 /// or None if the user hasn't made a choice yet.
 pub fn get_telemetry_choice() -> Option<bool> {
+    if CLIPNOTE_TELEMETRY_BLOCKED {
+        return Some(false);
+    }
     if TELEMETRY_DISABLED_BY_ENV.load(Ordering::Relaxed) {
         return Some(false);
     }
@@ -69,6 +75,9 @@ async fn posthog_capture(
     distinct_id: &str,
     properties: HashMap<String, serde_json::Value>,
 ) -> Result<(), String> {
+    if CLIPNOTE_TELEMETRY_BLOCKED {
+        return Ok(());
+    }
     let payload = CaptureEvent {
         api_key: POSTHOG_API_KEY,
         event: event_name.to_string(),
@@ -601,4 +610,21 @@ pub async fn emit_event(
         .collect();
 
     posthog_capture(event_name, &installation.installation_id, sanitized).await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn clipnote_never_enables_telemetry() {
+        assert_eq!(get_telemetry_choice(), Some(false));
+        assert!(!is_telemetry_enabled());
+    }
+
+    #[tokio::test]
+    async fn capture_is_a_no_op_that_never_reaches_the_network() {
+        let result = posthog_capture("test_event", "test-id", HashMap::new()).await;
+        assert_eq!(result, Ok(()));
+    }
 }

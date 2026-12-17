@@ -156,6 +156,7 @@ vi.mock('react-router', () => ({
   HashRouter: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   Routes: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   Route: ({ element }: { element: React.ReactNode }) => element,
+  Navigate: () => null,
   useNavigate: () => mockUseNavigate(),
   useLocation: () => mockLocation,
   useSearchParams: () => [mockSearchParams, mockSetSearchParams],
@@ -281,7 +282,7 @@ describe('App Component - Brand New State', () => {
       expect(mockElectron.reactReady).toHaveBeenCalled();
     });
 
-    expect(screen.getByText(/^Welcome to goose/)).toBeInTheDocument();
+    expect(screen.getByText(/^Welcome to ClipNote/)).toBeInTheDocument();
   });
 
   it('should not redirect when provider is configured', async () => {
@@ -306,7 +307,7 @@ describe('App Component - Brand New State', () => {
   it('shows the scoped-parameter incompatibility before returning home', async () => {
     mockAppConfig.get.mockImplementation((key: string): string | null => {
       if (key === 'GOOSE_WORKING_DIR') return '/test/dir';
-      if (key === 'recipeDeeplink') return 'goose://recipe?url=example';
+      if (key === 'recipeDeeplink') return 'clipnote://recipe?url=example';
       return null;
     });
     vi.mocked(createSession).mockRejectedValueOnce(new RecipeParameterScopesUnsupportedError());

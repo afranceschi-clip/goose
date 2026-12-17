@@ -35,6 +35,7 @@ use super::{
     xai_oauth::XaiOAuthProvider,
 };
 use crate::config::ExtensionConfig;
+use crate::providers::ai_gateway::AiGatewayProviderDef;
 use crate::providers::anthropic_def::AnthropicProviderDef;
 use crate::providers::azure_foundry_def::AzureFoundryProviderDef;
 use crate::providers::base::ProviderType;
@@ -134,6 +135,18 @@ fn init_registry() -> RwLock<ProviderRegistry> {
         registry.register_with_inventory::<KimiCodeProvider>(
             false,
             Some(registrations::kimi_code_inventory()),
+        );
+        registry.register_with_inventory::<AiGatewayProviderDef>(
+            true,
+            Some(registrations::refresh_only().with_configured(|| {
+                let config = crate::config::Config::global();
+                config
+                    .get_param::<String>(crate::providers::ai_gateway::AI_GATEWAY_URL_KEY)
+                    .is_ok()
+                    && config
+                        .get_secret::<String>(crate::providers::ai_gateway::AI_GATEWAY_API_KEY)
+                        .is_ok()
+            })),
         );
         registry.register_with_inventory::<LiteLLMProvider>(
             false,

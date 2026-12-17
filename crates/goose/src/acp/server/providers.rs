@@ -556,6 +556,38 @@ impl AcpConnection {
         })
     }
 
+    pub(super) async fn on_gateway_quota(
+        &self,
+        req: GatewayQuotaRequest,
+    ) -> Result<GatewayQuotaResponse, agent_client_protocol::Error> {
+        let candidate = match (req.url, req.api_key) {
+            (Some(url), Some(key)) => Some((url, key)),
+            (None, None) => None,
+            _ => {
+                return Err(agent_client_protocol::Error::invalid_params()
+                    .data("url and apiKey must be sent together"))
+            }
+        };
+        let quota = crate::providers::ai_gateway::fetch_quota(candidate, None)
+            .await
+            .map_err(|error| {
+                agent_client_protocol::Error::internal_error().data(error.to_string())
+            })?;
+        Ok(match quota {
+            Some(quota) => GatewayQuotaResponse {
+                available: true,
+                limited: quota.limited,
+                limit: quota.limit,
+                spent: quota.spent,
+                remaining: quota.remaining,
+                exceeded: quota.exceeded,
+                action: quota.action,
+                resets_at: quota.resets_at,
+            },
+            None => GatewayQuotaResponse::default(),
+        })
+    }
+
     pub(super) async fn on_check_provider_readiness(
         &self,
         req: ProviderReadinessCheckRequest,

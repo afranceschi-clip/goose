@@ -10,6 +10,7 @@ use goose::config::extensions::name_to_key;
 use goose::config::resolve_extensions_for_new_session;
 use goose::config::{Config, ExtensionConfig, GooseMode};
 use goose::model_config::model_config_from_user_config;
+use goose::providers::ai_gateway::AI_GATEWAY_PROVIDER_NAME;
 use goose::recipe::{Recipe, Response};
 use goose::session::session_manager::SessionType;
 use goose::session::{EnabledExtensionsState, SessionManager};
@@ -306,7 +307,7 @@ async fn resolve_provider_and_model(
         .or_else(|| recipe_settings.and_then(|s| s.goose_provider.clone()))
         .or_else(|| configured_provider.clone())
         .unwrap_or_else(|| {
-            output::render_error("No provider configured. Run 'goose configure' first.");
+            output::render_error("No provider configured. Run 'clipnote configure' first.");
             process::exit(1);
         });
 
@@ -401,7 +402,7 @@ async fn resolve_provider_and_model(
             }
         })
         .unwrap_or_else(|| {
-            output::render_error("No model configured. Run 'goose configure' first.");
+            output::render_error("No model configured. Run 'clipnote configure' first.");
             process::exit(1);
         });
 
@@ -651,9 +652,9 @@ pub async fn build_session(session_config: SessionBuilderConfig) -> CliSession {
         Err(error) => {
             output::render_error(&format!(
                 "Error {}.\n\
-                Please check your system keychain and run 'goose configure' again.\n\
+                Please check your system keychain and run 'clipnote configure' again.\n\
                 If your system is unable to use the keyring, please try setting secret key(s) via environment variables.\n\
-                For more info, see: https://goose-docs.ai/docs/troubleshooting/#keychainkeyring-errors",
+                Setting GOOSE_DISABLE_KEYRING=1 stores secrets in the config file instead of the keychain.",
                 error
             ));
             process::exit(1);
@@ -694,6 +695,14 @@ pub async fn try_build_session(session_config: SessionBuilderConfig) -> anyhow::
     let resolved =
         resolve_provider_and_model(&session_config, config, saved_provider, saved_model_config)
             .await;
+
+    if resolved.provider_name != AI_GATEWAY_PROVIDER_NAME {
+        output::render_error(&format!(
+            "ClipNote only works with the AI Gateway (provider '{AI_GATEWAY_PROVIDER_NAME}'), not '{}'. Run 'clipnote configure'.",
+            resolved.provider_name
+        ));
+        process::exit(1);
+    }
 
     let recipe = session_config.recipe.as_ref();
 
@@ -772,11 +781,11 @@ pub async fn try_build_session(session_config: SessionBuilderConfig) -> anyhow::
                     && is_provider_unavailable_error(&e) =>
             {
                 let fallback_provider = config.get_goose_provider().unwrap_or_else(|_| {
-                    output::render_error("No provider configured. Run 'goose configure' first.");
+                    output::render_error("No provider configured. Run 'clipnote configure' first.");
                     process::exit(1);
                 });
                 let fallback_model = config.get_goose_model().unwrap_or_else(|_| {
-                    output::render_error("No model configured. Run 'goose configure' first.");
+                    output::render_error("No model configured. Run 'clipnote configure' first.");
                     process::exit(1);
                 });
                 eprintln!(

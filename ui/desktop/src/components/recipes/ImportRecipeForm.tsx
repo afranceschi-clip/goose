@@ -85,8 +85,8 @@ const importRecipeSchema = z
     deeplink: z
       .string()
       .refine(
-        (value) => !value || value.trim().startsWith('goose://recipe?config='),
-        'Invalid deeplink format. Expected: goose://recipe?config=...'
+        (value) => !value || value.trim().startsWith('clipnote://recipe?config='),
+        'Invalid deeplink format. Expected: clipnote://recipe?config=...'
       ),
     recipeUploadFile: z
       .instanceof(File)

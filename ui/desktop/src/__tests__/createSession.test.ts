@@ -164,11 +164,11 @@ describe('createSession ACP session extensions', () => {
   });
 
   it('scopes startup parameters to recipe deeplink session creation', async () => {
-    await createSession('/tmp', { recipeDeeplink: 'goose://recipe?url=example' });
+    await createSession('/tmp', { recipeDeeplink: 'clipnote://recipe?url=example' });
 
     expect(mockedBeginConfiguredRecipeParameterScope).toHaveBeenCalledOnce();
     expect(mockedCreateAcpSession).toHaveBeenCalledWith('/tmp', undefined, {
-      recipeDeeplink: 'goose://recipe?url=example',
+      recipeDeeplink: 'clipnote://recipe?url=example',
       recipeId: undefined,
       recipeParameterScopeId: 'scope-1',
     });
@@ -179,7 +179,7 @@ describe('createSession ACP session extensions', () => {
     mockedCreateAcpSession.mockRejectedValueOnce(new Error('session creation failed'));
 
     await expect(
-      createSession('/tmp', { recipeDeeplink: 'goose://recipe?url=example' })
+      createSession('/tmp', { recipeDeeplink: 'clipnote://recipe?url=example' })
     ).rejects.toThrow('session creation failed');
 
     expect(mockedBeginConfiguredRecipeParameterScope).toHaveBeenCalledOnce();
@@ -191,7 +191,7 @@ describe('createSession ACP session extensions', () => {
 
     await expect(
       createSession('/tmp', {
-        recipeDeeplink: 'goose://recipe?url=example',
+        recipeDeeplink: 'clipnote://recipe?url=example',
         extensionConfigs: [extensionConfig('developer')],
       })
     ).rejects.toThrow('extension lookup failed');
@@ -208,7 +208,7 @@ describe('createSession ACP session extensions', () => {
     });
 
     await expect(
-      createSession('/tmp', { recipeDeeplink: 'goose://recipe?url=example' })
+      createSession('/tmp', { recipeDeeplink: 'clipnote://recipe?url=example' })
     ).rejects.toThrow(
       'The connected Goose server does not support securely scoped deeplink recipe parameters. Update the server and try again.'
     );
